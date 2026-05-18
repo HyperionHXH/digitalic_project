@@ -1,0 +1,7761 @@
+#******
+#
+# TECH LIB NAME: csm18
+# LEF FILE NAME: csm18_5lm_antenna.lef
+#
+# This LEF is to be used for antenna effect checking in standalone Wroute 5.3,
+# since Silicon Ensemble does not yet support these features. The antenna.lef 
+# file is to be used as a supplement to the primary LEF used for place & route
+# in Silicon Ensemble version 5.3. Antenna effect properties for Chartered 0.18um 
+# processes were obtained from version 1M of the Chartered 0.18um Design Rule 
+# document.
+# Document No. YI-093-DR001 Rev 1M
+#
+# DO NOT USE SILICON ENSEMBLE OR WROUTE AS A SIGN-OFF VALIDATION FLOW FOR
+# PROCESS ANTENNA EFFECT VIOLATIONS. Chartered's official DRC command files
+# should always be used for sign-off validation of process antenna effect
+# in your design.
+#
+# $Id: csm18_5lm_antenna.lef,v 1.2 2005-01-04 10:11:45+05:30 sanju Exp $
+#
+#******                                                               
+
+VERSION 5.4 ;
+
+MANUFACTURINGGRID 0.01 ;
+
+LAYER METAL1
+    Thickness 0.55 ;
+    AntennaSideAreaRatio 396 ;
+    AntennaDiffSideAreaRatio PWL ( ( 0 396 ) ( 0.2267 396 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END METAL1
+
+LAYER VIA12
+    AntennaAreaRatio 20 ;
+    AntennaDiffAreaRatio PWL ( ( 0 20 ) ( 0.2267 20 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END VIA12
+
+LAYER METAL2
+    Thickness 0.55 ;
+    AntennaSideAreaRatio 396 ;
+    AntennaDiffSideAreaRatio PWL ( ( 0 396 ) ( 0.2267 396 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END METAL2
+
+LAYER VIA23
+    AntennaAreaRatio 20 ;
+    AntennaDiffAreaRatio PWL ( ( 0 20 ) ( 0.2267 20 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END VIA23
+
+LAYER METAL3
+    Thickness 0.55 ;
+    AntennaSideAreaRatio 396 ;
+    AntennaDiffSideAreaRatio PWL ( ( 0 396 ) ( 0.2267 396 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END METAL3
+
+LAYER VIA34
+    AntennaAreaRatio 20 ;
+    AntennaDiffAreaRatio PWL ( ( 0 20 ) ( 0.2267 20 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END VIA34
+
+LAYER METAL4
+    Thickness 0.55 ;
+    AntennaSideAreaRatio 396 ;
+    AntennaDiffSideAreaRatio PWL ( ( 0 396 ) ( 0.2267 396 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END METAL4
+
+LAYER VIA45
+    AntennaAreaRatio 20 ;
+    AntennaDiffAreaRatio PWL ( ( 0 20 ) ( 0.2267 20 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END VIA45
+
+LAYER METAL5
+    Thickness 0.99 ;
+    AntennaSideAreaRatio 396 ;
+    AntennaDiffSideAreaRatio PWL ( ( 0 396 ) ( 0.2267 396 ) ( 0.2268 9999999 ) ( 1 9999999 ) ) ;
+END METAL5
+
+MACRO FILL8
+    CLASS CORE SPACER ;
+END FILL8
+MACRO FILL64
+    CLASS CORE SPACER ;
+END FILL64
+MACRO FILL4
+    CLASS CORE SPACER ;
+END FILL4
+MACRO FILL32
+    CLASS CORE SPACER ;
+END FILL32
+MACRO FILL2
+    CLASS CORE SPACER ;
+END FILL2
+MACRO FILL16
+    CLASS CORE SPACER ;
+END FILL16
+MACRO FILL1
+    CLASS CORE SPACER ;
+END FILL1
+MACRO BENCX1
+    PIN A
+        AntennaDiffArea 1.2833 ;
+    END A
+    PIN M0
+        AntennaGateArea 0.5526 ;
+    END M0
+    PIN M1
+        AntennaGateArea 0.5526 ;
+    END M1
+    PIN M2
+        AntennaGateArea 0.2862 ;
+    END M2
+    PIN S
+        AntennaDiffArea 1.566 ;
+    END S
+    PIN X2
+        AntennaDiffArea 1.6633 ;
+    END X2
+END BENCX1
+MACRO BENCX2
+    PIN A
+        AntennaDiffArea 3.2076 ;
+    END A
+    PIN M0
+        AntennaGateArea 1.0216 ;
+    END M0
+    PIN M1
+        AntennaGateArea 1.1088 ;
+    END M1
+    PIN M2
+        AntennaGateArea 0.4212 ;
+    END M2
+    PIN S
+        AntennaDiffArea 3.2076 ;
+    END S
+    PIN X2
+        AntennaDiffArea 3.1688 ;
+    END X2
+END BENCX2
+MACRO BENCX4
+    PIN A
+        AntennaDiffArea 5.3189 ;
+    END A
+    PIN M0
+        AntennaGateArea 1.7532 ;
+    END M0
+    PIN M1
+        AntennaGateArea 2.0628 ;
+    END M1
+    PIN M2
+        AntennaGateArea 0.7776 ;
+    END M2
+    PIN S
+        AntennaDiffArea 5.4442 ;
+    END S
+    PIN X2
+        AntennaDiffArea 5.445 ;
+    END X2
+END BENCX4
+MACRO BMXX1
+    PIN M0
+        AntennaGateArea 0.3006 ;
+    END M0
+    PIN M1
+        AntennaGateArea 0.3006 ;
+    END M1
+    PIN A
+        AntennaGateArea 0.3294 ;
+    END A
+    PIN S
+        AntennaGateArea 0.3294 ;
+    END S
+    PIN X2
+        AntennaGateArea 0.3366 ;
+    END X2
+    PIN PP
+        AntennaDiffArea 0.72 ;
+    END PP
+END BMXX1
+MACRO CMPR22X1
+    PIN A
+        AntennaGateArea 0.846 ;
+    END A
+    PIN B
+        AntennaGateArea 0.846 ;
+    END B
+    PIN CO
+        AntennaDiffArea 0.8148 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.8762 ;
+    END S
+END CMPR22X1
+MACRO CMPR32X1
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5382 ;
+    END B
+    PIN C
+        AntennaGateArea 0.3816 ;
+    END C
+    PIN CO
+        AntennaDiffArea 0.732 ;
+    END CO
+    PIN S
+        AntennaDiffArea 0.72 ;
+    END S
+END CMPR32X1
+MACRO CMPR42X1
+    PIN CO
+        AntennaDiffArea 0.7192 ;
+    END CO
+    PIN ICI
+        AntennaGateArea 0.1728 ;
+    END ICI
+    PIN ICO
+        AntennaDiffArea 0.744 ;
+    END ICO
+    PIN A
+        AntennaGateArea 0.6048 ;
+    END A
+    PIN B
+        AntennaGateArea 0.7164 ;
+    END B
+    PIN C
+        AntennaGateArea 0.4428 ;
+    END C
+    PIN D
+        AntennaGateArea 0.4428 ;
+    END D
+    PIN S
+        AntennaDiffArea 0.7485 ;
+    END S
+END CMPR42X1
+MACRO CMPR42X2
+    PIN CO
+        AntennaDiffArea 1.1896 ;
+    END CO
+    PIN ICI
+        AntennaGateArea 0.4662 ;
+    END ICI
+    PIN ICO
+        AntennaDiffArea 1.4256 ;
+    END ICO
+    PIN A
+        AntennaGateArea 1.3248 ;
+    END A
+    PIN B
+        AntennaGateArea 1.4742 ;
+    END B
+    PIN C
+        AntennaGateArea 0.9054 ;
+    END C
+    PIN D
+        AntennaGateArea 0.9828 ;
+    END D
+    PIN S
+        AntennaDiffArea 1.3968 ;
+    END S
+END CMPR42X2
+MACRO AFHCINX2
+    PIN A
+        AntennaGateArea 0.5328 ;
+    END A
+    PIN B
+        AntennaGateArea 1.3698 ;
+    END B
+    PIN CIN
+        AntennaGateArea 1.0656 ;
+    END CIN
+    PIN CO
+        AntennaDiffArea 1.4658 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.2151 ;
+    END S
+END AFHCINX2
+MACRO AFHCINX4
+    PIN A
+        AntennaGateArea 0.5328 ;
+    END A
+    PIN B
+        AntennaGateArea 1.3464 ;
+    END B
+    PIN CIN
+        AntennaGateArea 2.1312 ;
+    END CIN
+    PIN CO
+        AntennaDiffArea 2.7371 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.4268 ;
+    END S
+END AFHCINX4
+MACRO AFHCONX2
+    PIN A
+        AntennaGateArea 0.5328 ;
+    END A
+    PIN B
+        AntennaGateArea 1.8468 ;
+    END B
+    PIN CI
+        AntennaGateArea 1.0656 ;
+    END CI
+    PIN CON
+        AntennaDiffArea 1.8888 ;
+    END CON
+    PIN S
+        AntennaDiffArea 1.1328 ;
+    END S
+END AFHCONX2
+MACRO AFHCONX4
+    PIN A
+        AntennaGateArea 0.5328 ;
+    END A
+    PIN B
+        AntennaGateArea 1.9404 ;
+    END B
+    PIN CI
+        AntennaGateArea 2.16 ;
+    END CI
+    PIN CON
+        AntennaDiffArea 3.329 ;
+    END CON
+    PIN S
+        AntennaDiffArea 1.1328 ;
+    END S
+END AFHCONX4
+MACRO AHHCINX2
+    PIN A
+        AntennaGateArea 0.6066 ;
+    END A
+    PIN CIN
+        AntennaGateArea 1.143 ;
+    END CIN
+    PIN CO
+        AntennaDiffArea 1.254 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.5924 ;
+    END S
+END AHHCINX2
+MACRO AHHCINX4
+    PIN A
+        AntennaGateArea 0.783 ;
+    END A
+    PIN CIN
+        AntennaGateArea 1.5858 ;
+    END CIN
+    PIN CO
+        AntennaDiffArea 1.8914 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.5924 ;
+    END S
+END AHHCINX4
+MACRO AHHCONX2
+    PIN A
+        AntennaGateArea 0.9216 ;
+    END A
+    PIN CI
+        AntennaGateArea 1.1322 ;
+    END CI
+    PIN CON
+        AntennaDiffArea 1.4296 ;
+    END CON
+    PIN S
+        AntennaDiffArea 1.7726 ;
+    END S
+END AHHCONX2
+MACRO AHHCONX4
+    PIN A
+        AntennaGateArea 1.3932 ;
+    END A
+    PIN CI
+        AntennaGateArea 1.6038 ;
+    END CI
+    PIN CON
+        AntennaDiffArea 2.2774 ;
+    END CON
+    PIN S
+        AntennaDiffArea 2.0254 ;
+    END S
+END AHHCONX4
+MACRO AFCSHCINX2
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 1.4346 ;
+    END B
+    PIN CI0N
+        AntennaGateArea 0.6192 ;
+    END CI0N
+    PIN CI1N
+        AntennaGateArea 0.6246 ;
+    END CI1N
+    PIN CO0
+        AntennaDiffArea 2.6173 ;
+    END CO0
+    PIN CO1
+        AntennaDiffArea 2.1491 ;
+    END CO1
+    PIN CS
+        AntennaGateArea 0.5814 ;
+    END CS
+    PIN S
+        AntennaDiffArea 1.4208 ;
+    END S
+END AFCSHCINX2
+MACRO AFCSHCINX4
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 1.4346 ;
+    END B
+    PIN CI0N
+        AntennaGateArea 1.1088 ;
+    END CI0N
+    PIN CI1N
+        AntennaGateArea 1.1232 ;
+    END CI1N
+    PIN CO0
+        AntennaDiffArea 3.0231 ;
+    END CO0
+    PIN CO1
+        AntennaDiffArea 3.208 ;
+    END CO1
+    PIN CS
+        AntennaGateArea 0.5814 ;
+    END CS
+    PIN S
+        AntennaDiffArea 1.4208 ;
+    END S
+END AFCSHCINX4
+MACRO AFCSHCONX2
+    PIN A
+        AntennaGateArea 1.08 ;
+    END A
+    PIN B
+        AntennaGateArea 1.449 ;
+    END B
+    PIN CI0
+        AntennaGateArea 0.9432 ;
+    END CI0
+    PIN CI1
+        AntennaGateArea 0.9432 ;
+    END CI1
+    PIN CO0N
+        AntennaDiffArea 2.3098 ;
+    END CO0N
+    PIN CO1N
+        AntennaDiffArea 2.0816 ;
+    END CO1N
+    PIN CS
+        AntennaGateArea 0.5814 ;
+    END CS
+    PIN S
+        AntennaDiffArea 1.4208 ;
+    END S
+END AFCSHCONX2
+MACRO AFCSHCONX4
+    PIN A
+        AntennaGateArea 1.0656 ;
+    END A
+    PIN B
+        AntennaGateArea 1.449 ;
+    END B
+    PIN CI0
+        AntennaGateArea 1.9296 ;
+    END CI0
+    PIN CI1
+        AntennaGateArea 1.9944 ;
+    END CI1
+    PIN CO0N
+        AntennaDiffArea 3.0843 ;
+    END CO0N
+    PIN CO1N
+        AntennaDiffArea 3.3534 ;
+    END CO1N
+    PIN CS
+        AntennaGateArea 0.5814 ;
+    END CS
+    PIN S
+        AntennaDiffArea 1.4208 ;
+    END S
+END AFCSHCONX4
+MACRO XNOR3X2
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 1.3356 ;
+    END B
+    PIN C
+        AntennaGateArea 0.5814 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.3558 ;
+    END Y
+END XNOR3X2
+MACRO XNOR3X4
+    PIN A
+        AntennaGateArea 1.08 ;
+    END A
+    PIN B
+        AntennaGateArea 2.6604 ;
+    END B
+    PIN C
+        AntennaGateArea 1.1628 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.4656 ;
+    END Y
+END XNOR3X4
+MACRO XOR3X2
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 1.3356 ;
+    END B
+    PIN C
+        AntennaGateArea 0.5814 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.3558 ;
+    END Y
+END XOR3X2
+MACRO XOR3X4
+    PIN A
+        AntennaGateArea 1.08 ;
+    END A
+    PIN B
+        AntennaGateArea 2.6604 ;
+    END B
+    PIN C
+        AntennaGateArea 1.1628 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.4656 ;
+    END Y
+END XOR3X4
+MACRO RFRDX1
+    PIN BRB
+        AntennaGateArea 0.4788 ;
+    END BRB
+    PIN RB
+        AntennaGateArea 0.27 ;
+    END RB
+END RFRDX1
+MACRO RFRDX2
+    PIN BRB
+        AntennaGateArea 0.4788 ;
+    END BRB
+    PIN RB
+        AntennaGateArea 0.5346 ;
+    END RB
+END RFRDX2
+MACRO RFRDX4
+    PIN BRB
+        AntennaGateArea 0.4704 ;
+    END BRB
+    PIN RB
+        AntennaGateArea 1.0692 ;
+    END RB
+END RFRDX4
+MACRO RF2R1WX2
+    PIN R1B
+        AntennaDiffArea 1.4256 ;
+    END R1B
+    PIN R2B
+        AntennaDiffArea 1.1968 ;
+    END R2B
+    PIN R1W
+        AntennaGateArea 0.342 ;
+    END R1W
+    PIN R2W
+        AntennaGateArea 0.3456 ;
+    END R2W
+    PIN WB
+        AntennaGateArea 0.1512 ;
+    END WB
+    PIN WW
+        AntennaGateArea 0.2556 ;
+    END WW
+END RF2R1WX2
+MACRO RF1R1WX2
+    PIN RB
+        AntennaDiffArea 1.3224 ;
+    END RB
+    PIN RW
+        AntennaGateArea 0.216 ;
+    END RW
+    PIN RWN
+        AntennaGateArea 0.3186 ;
+    END RWN
+    PIN WB
+        AntennaGateArea 0.1512 ;
+    END WB
+    PIN WW
+        AntennaGateArea 0.252 ;
+    END WW
+END RF1R1WX2
+MACRO ANTENNA
+	CLASS CORE ANTENNACELL ;
+    PIN A
+        AntennaDiffArea 1.0764 ;
+    END A
+END ANTENNA
+MACRO ADDFHX1
+    PIN A
+        AntennaGateArea 0.4788 ;
+    END A
+    PIN B
+        AntennaGateArea 1.17 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.2988 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 0.72 ;
+    END CO
+    PIN S
+        AntennaDiffArea 0.72 ;
+    END S
+END ADDFHX1
+MACRO ADDFHX2
+    PIN A
+        AntennaGateArea 0.9159 ;
+    END A
+    PIN B
+        AntennaGateArea 2.3112 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.6048 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 1.0816 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.4208 ;
+    END S
+END ADDFHX2
+MACRO ADDFHX4
+    PIN A
+        AntennaGateArea 0.9159 ;
+    END A
+    PIN B
+        AntennaGateArea 2.3112 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.6048 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 1.3184 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.316 ;
+    END S
+END ADDFHX4
+MACRO ADDFHXL
+    PIN A
+        AntennaGateArea 0.2592 ;
+    END A
+    PIN B
+        AntennaGateArea 0.6336 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.1296 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 0.5088 ;
+    END CO
+    PIN S
+        AntennaDiffArea 0.5088 ;
+    END S
+END ADDFHXL
+MACRO ADDFX1
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5382 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.3816 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 0.732 ;
+    END CO
+    PIN S
+        AntennaDiffArea 0.72 ;
+    END S
+END ADDFX1
+MACRO ADDFX2
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5382 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.3816 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 1.2702 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.2589 ;
+    END S
+END ADDFX2
+MACRO ADDFX4
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5382 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.3816 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 1.3009 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.3009 ;
+    END S
+END ADDFX4
+MACRO ADDFXL
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5382 ;
+    END B
+    PIN CI
+        AntennaGateArea 0.3816 ;
+    END CI
+    PIN CO
+        AntennaDiffArea 0.732 ;
+    END CO
+    PIN S
+        AntennaDiffArea 0.72 ;
+    END S
+END ADDFXL
+MACRO ADDHX1
+    PIN A
+        AntennaGateArea 0.846 ;
+    END A
+    PIN B
+        AntennaGateArea 0.846 ;
+    END B
+    PIN CO
+        AntennaDiffArea 0.8148 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.8762 ;
+    END S
+END ADDHX1
+MACRO ADDHX2
+    PIN A
+        AntennaGateArea 1.7496 ;
+    END A
+    PIN B
+        AntennaGateArea 1.7136 ;
+    END B
+    PIN CO
+        AntennaDiffArea 1.2765 ;
+    END CO
+    PIN S
+        AntennaDiffArea 3.8474 ;
+    END S
+END ADDHX2
+MACRO ADDHX4
+    PIN A
+        AntennaGateArea 3.4452 ;
+    END A
+    PIN B
+        AntennaGateArea 3.3984 ;
+    END B
+    PIN CO
+        AntennaDiffArea 1.316 ;
+    END CO
+    PIN S
+        AntennaDiffArea 6.1171 ;
+    END S
+END ADDHX4
+MACRO ADDHXL
+    PIN A
+        AntennaGateArea 0.3312 ;
+    END A
+    PIN B
+        AntennaGateArea 0.522 ;
+    END B
+    PIN CO
+        AntennaDiffArea 0.512 ;
+    END CO
+    PIN S
+        AntennaDiffArea 1.0706 ;
+    END S
+END ADDHXL
+MACRO AND2X1
+    PIN A
+        AntennaGateArea 0.1224 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1224 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.756 ;
+    END Y
+END AND2X1
+MACRO AND2X2
+    PIN A
+        AntennaGateArea 0.2376 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2376 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.3972 ;
+    END Y
+END AND2X2
+MACRO AND2X4
+    PIN A
+        AntennaGateArea 0.4649 ;
+    END A
+    PIN B
+        AntennaGateArea 0.463 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.4541 ;
+    END Y
+END AND2X4
+MACRO AND2XL
+    PIN A
+        AntennaGateArea 0.1332 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1332 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.6492 ;
+    END Y
+END AND2XL
+MACRO AND3X1
+    PIN A
+        AntennaGateArea 0.1332 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1332 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1332 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.7008 ;
+    END Y
+END AND3X1
+MACRO AND3X2
+    PIN A
+        AntennaGateArea 0.2664 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2664 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2664 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.3602 ;
+    END Y
+END AND3X2
+MACRO AND3X4
+    PIN A
+        AntennaGateArea 0.477 ;
+    END A
+    PIN B
+        AntennaGateArea 0.477 ;
+    END B
+    PIN C
+        AntennaGateArea 0.477 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.3302 ;
+    END Y
+END AND3X4
+MACRO AND3XL
+    PIN A
+        AntennaGateArea 0.1512 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1512 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1512 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.5694 ;
+    END Y
+END AND3XL
+MACRO AND4X1
+    PIN A
+        AntennaGateArea 0.1368 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1368 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1368 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.7294 ;
+    END Y
+END AND4X1
+MACRO AND4X2
+    PIN A
+        AntennaGateArea 0.2772 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2772 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2772 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2772 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.4335 ;
+    END Y
+END AND4X2
+MACRO AND4X4
+    PIN A
+        AntennaGateArea 0.5202 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5202 ;
+    END B
+    PIN C
+        AntennaGateArea 0.5202 ;
+    END C
+    PIN D
+        AntennaGateArea 0.5202 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.6127 ;
+    END Y
+END AND4X4
+MACRO AND4XL
+    PIN A
+        AntennaGateArea 0.1584 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1584 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1584 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1584 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.5216 ;
+    END Y
+END AND4XL
+MACRO AOI211X1
+    PIN A0
+        AntennaGateArea 0.3996 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3996 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.36 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.366 ;
+    END Y
+END AOI211X1
+MACRO AOI211X2
+    PIN A0
+        AntennaGateArea 0.792 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.792 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.72 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.72 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 2.72 ;
+    END Y
+END AOI211X2
+MACRO AOI211X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2268 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.2268 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.436 ;
+    END Y
+END AOI211X4
+MACRO AOI211XL
+    PIN A0
+        AntennaGateArea 0.2772 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2772 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.252 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 0.9436 ;
+    END Y
+END AOI211XL
+MACRO AOI21X1
+    PIN A0
+        AntennaGateArea 0.36 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.36 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.324 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.8979 ;
+    END Y
+END AOI21X1
+MACRO AOI21X2
+    PIN A0
+        AntennaGateArea 0.72 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.72 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.648 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.5645 ;
+    END Y
+END AOI21X2
+MACRO AOI21X4
+    PIN A0
+        AntennaGateArea 1.4364 ;
+    END A0
+    PIN A1
+        AntennaGateArea 1.4364 ;
+    END A1
+    PIN B0
+        AntennaGateArea 1.2384 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 2.8999 ;
+    END Y
+END AOI21X4
+MACRO AOI21XL
+    PIN A0
+        AntennaGateArea 0.252 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.252 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2268 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.679 ;
+    END Y
+END AOI21XL
+MACRO AOI221X1
+    PIN A0
+        AntennaGateArea 0.396 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.396 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.396 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.396 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.36 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.3151 ;
+    END Y
+END AOI221X1
+MACRO AOI221X2
+    PIN A0
+        AntennaGateArea 0.792 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.792 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.792 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.792 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.72 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.9712 ;
+    END Y
+END AOI221X2
+MACRO AOI221X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2484 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2484 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.2268 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.5876 ;
+    END Y
+END AOI221X4
+MACRO AOI221XL
+    PIN A0
+        AntennaGateArea 0.2808 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2808 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2808 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2808 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.2556 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 0.9861 ;
+    END Y
+END AOI221XL
+MACRO AOI222X1
+    PIN A0
+        AntennaGateArea 0.396 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.396 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.396 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.396 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.396 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.396 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.4555 ;
+    END Y
+END AOI222X1
+MACRO AOI222X2
+    PIN A0
+        AntennaGateArea 0.792 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.792 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.792 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.792 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.792 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.792 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 2.495 ;
+    END Y
+END AOI222X2
+MACRO AOI222X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2484 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2484 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.2484 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.2484 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.2889 ;
+    END Y
+END AOI222X4
+MACRO AOI222XL
+    PIN A0
+        AntennaGateArea 0.2736 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2736 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2736 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2736 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.2736 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.2736 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.1848 ;
+    END Y
+END AOI222XL
+MACRO AOI22X1
+    PIN A0
+        AntennaGateArea 0.36 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.36 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.9758 ;
+    END Y
+END AOI22X1
+MACRO AOI22X2
+    PIN A0
+        AntennaGateArea 0.72 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.72 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.72 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.72 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 2.008 ;
+    END Y
+END AOI22X2
+MACRO AOI22X4
+    PIN A0
+        AntennaGateArea 1.3932 ;
+    END A0
+    PIN A1
+        AntennaGateArea 1.4364 ;
+    END A1
+    PIN B0
+        AntennaGateArea 1.4364 ;
+    END B0
+    PIN B1
+        AntennaGateArea 1.4364 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 4.1667 ;
+    END Y
+END AOI22X4
+MACRO AOI22XL
+    PIN A0
+        AntennaGateArea 0.252 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.252 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.756 ;
+    END Y
+END AOI22XL
+MACRO AOI2BB1X1
+    PIN A0N
+        AntennaGateArea 0.1548 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1548 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.3168 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.8825 ;
+    END Y
+END AOI2BB1X1
+MACRO AOI2BB1X2
+    PIN A0N
+        AntennaGateArea 0.3132 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.3132 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.648 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.296 ;
+    END Y
+END AOI2BB1X2
+MACRO AOI2BB1X4
+    PIN A0N
+        AntennaGateArea 0.6156 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.6156 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 1.296 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 2.6824 ;
+    END Y
+END AOI2BB1X4
+MACRO AOI2BB1XL
+    PIN A0N
+        AntennaGateArea 0.1548 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1548 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.234 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.6562 ;
+    END Y
+END AOI2BB1XL
+MACRO AOI2BB2X1
+    PIN A0N
+        AntennaGateArea 0.1548 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1548 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.9101 ;
+    END Y
+END AOI2BB2X1
+MACRO AOI2BB2X2
+    PIN A0N
+        AntennaGateArea 0.3132 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.3132 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.72 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.72 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.4699 ;
+    END Y
+END AOI2BB2X2
+MACRO AOI2BB2X4
+    PIN A0N
+        AntennaGateArea 0.6048 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.6048 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 1.4364 ;
+    END B0
+    PIN B1
+        AntennaGateArea 1.4364 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 3.3512 ;
+    END Y
+END AOI2BB2X4
+MACRO AOI2BB2XL
+    PIN A0N
+        AntennaGateArea 0.1548 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1548 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.7588 ;
+    END Y
+END AOI2BB2XL
+MACRO AOI31X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.3888 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.324 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.9488 ;
+    END Y
+END AOI31X1
+MACRO AOI31X2
+    PIN A0
+        AntennaGateArea 0.7776 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7776 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.7776 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.648 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.5803 ;
+    END Y
+END AOI31X2
+MACRO AOI31X4
+    PIN A0
+        AntennaGateArea 0.2448 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2448 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2448 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2052 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.3307 ;
+    END Y
+END AOI31X4
+MACRO AOI31XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.27 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2268 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.762 ;
+    END Y
+END AOI31XL
+MACRO AOI32X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.3888 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.1584 ;
+    END Y
+END AOI32X1
+MACRO AOI32X2
+    PIN A0
+        AntennaGateArea 0.7776 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7776 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.7776 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.72 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.72 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.9974 ;
+    END Y
+END AOI32X2
+MACRO AOI32X4
+    PIN A0
+        AntennaGateArea 0.2448 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2448 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2448 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2268 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2268 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.3203 ;
+    END Y
+END AOI32X4
+MACRO AOI32XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.27 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.788 ;
+    END Y
+END AOI32XL
+MACRO AOI33X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.3888 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.3888 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.3888 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.3888 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.7424 ;
+    END Y
+END AOI33X1
+MACRO AOI33X2
+    PIN A0
+        AntennaGateArea 0.7704 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7704 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.7704 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.7704 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7704 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.7704 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 2.5916 ;
+    END Y
+END AOI33X2
+MACRO AOI33X4
+    PIN A0
+        AntennaGateArea 0.2448 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2448 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2448 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2448 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2448 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.2448 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.316 ;
+    END Y
+END AOI33X4
+MACRO AOI33XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.27 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.27 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.27 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.27 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.2132 ;
+    END Y
+END AOI33XL
+MACRO BUFX12
+    PIN A
+        AntennaGateArea 1.2744 ;
+    END A
+    PIN Y
+        AntennaDiffArea 3.9003 ;
+    END Y
+END BUFX12
+MACRO BUFX16
+    PIN A
+        AntennaGateArea 1.7064 ;
+    END A
+    PIN Y
+        AntennaDiffArea 5.2872 ;
+    END Y
+END BUFX16
+MACRO BUFX1
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.75 ;
+    END Y
+END BUFX1
+MACRO BUFX20
+    PIN A
+        AntennaGateArea 2.1528 ;
+    END A
+    PIN Y
+        AntennaDiffArea 6.5016 ;
+    END Y
+END BUFX20
+MACRO BUFX2
+    PIN A
+        AntennaGateArea 0.216 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.48 ;
+    END Y
+END BUFX2
+MACRO BUFX3
+    PIN A
+        AntennaGateArea 0.324 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.2324 ;
+    END Y
+END BUFX3
+MACRO BUFX4
+    PIN A
+        AntennaGateArea 0.432 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.5984 ;
+    END Y
+END BUFX4
+MACRO BUFX8
+    PIN A
+        AntennaGateArea 0.8568 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.6002 ;
+    END Y
+END BUFX8
+MACRO BUFXL
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.5216 ;
+    END Y
+END BUFXL
+MACRO CLKBUFX12
+    PIN A
+        AntennaGateArea 1.512 ;
+    END A
+    PIN Y
+        AntennaDiffArea 5.4731 ;
+    END Y
+END CLKBUFX12
+MACRO CLKBUFX16
+    PIN A
+        AntennaGateArea 1.8144 ;
+    END A
+    PIN Y
+        AntennaDiffArea 7.7636 ;
+    END Y
+END CLKBUFX16
+MACRO CLKBUFX1
+    PIN A
+        AntennaGateArea 0.2304 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.6964 ;
+    END Y
+END CLKBUFX1
+MACRO CLKBUFX20
+    PIN A
+        AntennaGateArea 2.5128 ;
+    END A
+    PIN Y
+        AntennaDiffArea 8.8609 ;
+    END Y
+END CLKBUFX20
+MACRO CLKBUFX2
+    PIN A
+        AntennaGateArea 0.1944 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.2 ;
+    END Y
+END CLKBUFX2
+MACRO CLKBUFX3
+    PIN A
+        AntennaGateArea 0.2232 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.9927 ;
+    END Y
+END CLKBUFX3
+MACRO CLKBUFX4
+    PIN A
+        AntennaGateArea 0.288 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.3176 ;
+    END Y
+END CLKBUFX4
+MACRO CLKBUFX8
+    PIN A
+        AntennaGateArea 0.6048 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.3169 ;
+    END Y
+END CLKBUFX8
+MACRO CLKBUFXL
+    PIN A
+        AntennaGateArea 0.108 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.6864 ;
+    END Y
+END CLKBUFXL
+MACRO CLKINVX12
+    PIN A
+        AntennaGateArea 0.5094 ;
+    END A
+    PIN Y
+        AntennaDiffArea 6.9841 ;
+    END Y
+END CLKINVX12
+MACRO CLKINVX16
+    PIN A
+        AntennaGateArea 0.6766 ;
+    END A
+    PIN Y
+        AntennaDiffArea 9.3819 ;
+    END Y
+END CLKINVX16
+MACRO CLKINVX1
+    PIN A
+        AntennaGateArea 0.2268 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.84 ;
+    END Y
+END CLKINVX1
+MACRO CLKINVX20
+    PIN A
+        AntennaGateArea 0.8448 ;
+    END A
+    PIN Y
+        AntennaDiffArea 11.8613 ;
+    END Y
+END CLKINVX20
+MACRO CLKINVX2
+    PIN A
+        AntennaGateArea 0.4392 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.8124 ;
+    END Y
+END CLKINVX2
+MACRO CLKINVX3
+    PIN A
+        AntennaGateArea 0.6696 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.0164 ;
+    END Y
+END CLKINVX3
+MACRO CLKINVX4
+    PIN A
+        AntennaGateArea 0.882 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.323 ;
+    END Y
+END CLKINVX4
+MACRO CLKINVX8
+    PIN A
+        AntennaGateArea 1.8432 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.8175 ;
+    END Y
+END CLKINVX8
+MACRO CLKINVXL
+    PIN A
+        AntennaGateArea 0.1764 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.8008 ;
+    END Y
+END CLKINVXL
+MACRO DFFX1
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.532 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.936 ;
+    END QN
+END DFFX1
+MACRO DFFX2
+    PIN CK
+        AntennaGateArea 0.2772 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.162 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.858 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.81 ;
+    END QN
+END DFFX2
+MACRO DFFX4
+    PIN CK
+        AntennaGateArea 0.4788 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.2988 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.5876 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5876 ;
+    END QN
+END DFFX4
+MACRO DFFXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.442 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6466 ;
+    END QN
+END DFFXL
+MACRO DFFHQX1
+    PIN CK
+        AntennaGateArea 0.2016 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5176 ;
+    END Q
+END DFFHQX1
+MACRO DFFHQX2
+    PIN CK
+        AntennaGateArea 0.2628 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.144 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8394 ;
+    END Q
+END DFFHQX2
+MACRO DFFHQX4
+    PIN CK
+        AntennaGateArea 0.414 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.234 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.6038 ;
+    END Q
+END DFFHQX4
+MACRO DFFHQXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+END DFFHQXL
+MACRO DFFNX1
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.1314 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5214 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.936 ;
+    END QN
+END DFFNX1
+MACRO DFFNX2
+    PIN CKN
+        AntennaGateArea 0.2772 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.162 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8456 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.81 ;
+    END QN
+END DFFNX2
+MACRO DFFNX4
+    PIN CKN
+        AntennaGateArea 0.4788 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.234 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.27 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.27 ;
+    END QN
+END DFFNX4
+MACRO DFFNXL
+    PIN CKN
+        AntennaGateArea 0.1296 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.4564 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6624 ;
+    END QN
+END DFFNXL
+MACRO DFFNRX1
+    PIN CKN
+        AntennaGateArea 0.1836 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6496 ;
+    END QN
+END DFFNRX1
+MACRO DFFNRX2
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.2268 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.1829 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.1743 ;
+    END QN
+END DFFNRX2
+MACRO DFFNRX4
+    PIN CKN
+        AntennaGateArea 0.2844 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.4068 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2691 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2691 ;
+    END QN
+END DFFNRX4
+MACRO DFFNRXL
+    PIN CKN
+        AntennaGateArea 0.1296 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5343 ;
+    END QN
+END DFFNRXL
+MACRO DFFNSX1
+    PIN CKN
+        AntennaGateArea 0.18 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.846 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.75 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3348 ;
+    END SN
+END DFFNSX1
+MACRO DFFNSX2
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4592 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.522 ;
+    END SN
+END DFFNSX2
+MACRO DFFNSX4
+    PIN CKN
+        AntennaGateArea 0.252 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.162 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4233 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4233 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.9288 ;
+    END SN
+END DFFNSX4
+MACRO DFFNSXL
+    PIN CKN
+        AntennaGateArea 0.1296 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5172 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.53 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2808 ;
+    END SN
+END DFFNSXL
+MACRO DFFNSRX1
+    PIN CKN
+        AntennaGateArea 0.18 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.84 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6144 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3312 ;
+    END SN
+END DFFNSRX1
+MACRO DFFNSRX2
+    PIN CKN
+        AntennaGateArea 0.1944 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.6464 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.7002 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5328 ;
+    END SN
+END DFFNSRX2
+MACRO DFFNSRX4
+    PIN CKN
+        AntennaGateArea 0.306 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.4428 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2412 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2852 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2852 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.9792 ;
+    END SN
+END DFFNSRX4
+MACRO DFFNSRXL
+    PIN CKN
+        AntennaGateArea 0.1368 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1368 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.576 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5792 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.288 ;
+    END SN
+END DFFNSRXL
+MACRO DFFRX1
+    PIN CK
+        AntennaGateArea 0.18 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6496 ;
+    END QN
+END DFFRX1
+MACRO DFFRX2
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2268 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2002 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.1926 ;
+    END QN
+END DFFRX2
+MACRO DFFRX4
+    PIN CK
+        AntennaGateArea 0.2844 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4068 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2691 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2691 ;
+    END QN
+END DFFRX4
+MACRO DFFRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5343 ;
+    END QN
+END DFFRXL
+MACRO DFFRHQX1
+    PIN CK
+        AntennaGateArea 0.216 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2628 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1332 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.924 ;
+    END Q
+END DFFRHQX1
+MACRO DFFRHQX2
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.414 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.296 ;
+    END Q
+END DFFRHQX2
+MACRO DFFRHQX4
+    PIN CK
+        AntennaGateArea 0.4932 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.738 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.3348 ;
+    END D
+    PIN Q
+        AntennaDiffArea 2.6352 ;
+    END Q
+END DFFRHQX4
+MACRO DFFRHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6804 ;
+    END Q
+END DFFRHQXL
+MACRO DFFSX1
+    PIN CK
+        AntennaGateArea 0.18 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6816 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3348 ;
+    END SN
+END DFFSX1
+MACRO DFFSX2
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.44 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.0944 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.522 ;
+    END SN
+END DFFSX2
+MACRO DFFSX4
+    PIN CK
+        AntennaGateArea 0.252 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.162 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.5984 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.62 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.9288 ;
+    END SN
+END DFFSX4
+MACRO DFFSXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2808 ;
+    END SN
+END DFFSXL
+MACRO DFFSHQX1
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.934 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.5652 ;
+    END SN
+END DFFSHQX1
+MACRO DFFSHQX2
+    PIN CK
+        AntennaGateArea 0.2736 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.18 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.9396 ;
+    END SN
+END DFFSHQX2
+MACRO DFFSHQX4
+    PIN CK
+        AntennaGateArea 0.4428 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.2988 ;
+    END D
+    PIN Q
+        AntennaDiffArea 3.1228 ;
+    END Q
+    PIN SN
+        AntennaGateArea 1.6884 ;
+    END SN
+END DFFSHQX4
+MACRO DFFSHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6172 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.4968 ;
+    END SN
+END DFFSHQXL
+MACRO DFFSRX1
+    PIN CK
+        AntennaGateArea 0.18 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7213 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3312 ;
+    END SN
+END DFFSRX1
+MACRO DFFSRX2
+    PIN CK
+        AntennaGateArea 0.1944 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.6464 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5865 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5328 ;
+    END SN
+END DFFSRX2
+MACRO DFFSRX4
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4572 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2412 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2852 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2852 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.9792 ;
+    END SN
+END DFFSRX4
+MACRO DFFSRXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2448 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5141 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.288 ;
+    END SN
+END DFFSRXL
+MACRO DFFSRHQX1
+    PIN CK
+        AntennaGateArea 0.216 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.144 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.027 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.5688 ;
+    END SN
+END DFFSRHQX1
+MACRO DFFSRHQX2
+    PIN CK
+        AntennaGateArea 0.3132 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4356 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2268 ;
+    END D
+    PIN Q
+        AntennaDiffArea 2.019 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.9612 ;
+    END SN
+END DFFSRHQX2
+MACRO DFFSRHQX4
+    PIN CK
+        AntennaGateArea 0.5076 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.81 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.396 ;
+    END D
+    PIN Q
+        AntennaDiffArea 4.4984 ;
+    END Q
+    PIN SN
+        AntennaGateArea 1.746 ;
+    END SN
+END DFFSRHQX4
+MACRO DFFSRHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1512 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.712 ;
+    END Q
+    PIN SN
+        AntennaGateArea 0.4968 ;
+    END SN
+END DFFSRHQXL
+MACRO DFFTRX1
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.108 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.726 ;
+    END QN
+END DFFTRX1
+MACRO DFFTRX2
+    PIN CK
+        AntennaGateArea 0.288 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1188 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1188 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2064 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.42 ;
+    END QN
+END DFFTRX2
+MACRO DFFTRX4
+    PIN CK
+        AntennaGateArea 0.4932 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2124 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2124 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.5984 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5984 ;
+    END QN
+END DFFTRX4
+MACRO DFFTRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.18 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.18 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+END DFFTRXL
+MACRO DLY1X1
+    PIN A
+        AntennaGateArea 0.126 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END DLY1X1
+MACRO DLY2X1
+    PIN A
+        AntennaGateArea 0.126 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END DLY2X1
+MACRO DLY3X1
+    PIN A
+        AntennaGateArea 0.126 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END DLY3X1
+MACRO DLY4X1
+    PIN A
+        AntennaGateArea 0.126 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END DLY4X1
+MACRO EDFFX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.2376 ;
+    END E
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7504 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.84 ;
+    END QN
+END EDFFX1
+MACRO EDFFX2
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.2772 ;
+    END E
+    PIN D
+        AntennaGateArea 0.1404 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3003 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2924 ;
+    END QN
+END EDFFX2
+MACRO EDFFX4
+    PIN CK
+        AntennaGateArea 0.522 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.3852 ;
+    END E
+    PIN D
+        AntennaGateArea 0.2484 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2857 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2857 ;
+    END QN
+END EDFFX4
+MACRO EDFFXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.3276 ;
+    END E
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5617 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5617 ;
+    END QN
+END EDFFXL
+MACRO EDFFTRX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.108 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.2376 ;
+    END E
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.768 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.918 ;
+    END QN
+END EDFFTRX1
+MACRO EDFFTRX2
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1332 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.2736 ;
+    END E
+    PIN D
+        AntennaGateArea 0.144 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2943 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2964 ;
+    END QN
+END EDFFTRX2
+MACRO EDFFTRX4
+    PIN CK
+        AntennaGateArea 0.5184 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2412 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.3924 ;
+    END E
+    PIN D
+        AntennaGateArea 0.2628 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3056 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3056 ;
+    END QN
+END EDFFTRX4
+MACRO EDFFTRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1728 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.3384 ;
+    END E
+    PIN D
+        AntennaGateArea 0.2052 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5648 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5718 ;
+    END QN
+END EDFFTRXL
+MACRO HOLDX1
+    PIN Y
+        AntennaGateArea 0.1296 ;
+    END Y
+END HOLDX1
+MACRO INVX12
+    PIN A
+        AntennaGateArea 0.5262 ;
+    END A
+    PIN Y
+        AntennaDiffArea 4.9395 ;
+    END Y
+END INVX12
+MACRO INVX16
+    PIN A
+        AntennaGateArea 0.6787 ;
+    END A
+    PIN Y
+        AntennaDiffArea 6.5609 ;
+    END Y
+END INVX16
+MACRO INVX1
+    PIN A
+        AntennaGateArea 0.27 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.7845 ;
+    END Y
+END INVX1
+MACRO INVX20
+    PIN A
+        AntennaGateArea 0.8587 ;
+    END A
+    PIN Y
+        AntennaDiffArea 8.1708 ;
+    END Y
+END INVX20
+MACRO INVX2
+    PIN A
+        AntennaGateArea 0.54 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.158 ;
+    END Y
+END INVX2
+MACRO INVX3
+    PIN A
+        AntennaGateArea 0.81 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.16 ;
+    END Y
+END INVX3
+MACRO INVX4
+    PIN A
+        AntennaGateArea 1.0584 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.5876 ;
+    END Y
+END INVX4
+MACRO INVX8
+    PIN A
+        AntennaGateArea 2.1844 ;
+    END A
+    PIN Y
+        AntennaDiffArea 3.0637 ;
+    END Y
+END INVX8
+MACRO INVXL
+    PIN A
+        AntennaGateArea 0.1908 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.5544 ;
+    END Y
+END INVXL
+MACRO JKFFX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.1116 ;
+    END J
+    PIN K
+        AntennaGateArea 0.108 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5696 ;
+    END QN
+END JKFFX1
+MACRO JKFFX2
+    PIN CK
+        AntennaGateArea 0.2826 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.1116 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1404 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.3403 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2907 ;
+    END QN
+END JKFFX2
+MACRO JKFFX4
+    PIN CK
+        AntennaGateArea 0.552 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.1116 ;
+    END J
+    PIN K
+        AntennaGateArea 0.2592 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.4156 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4156 ;
+    END QN
+END JKFFX4
+MACRO JKFFXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.1404 ;
+    END J
+    PIN K
+        AntennaGateArea 0.2016 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+END JKFFXL
+MACRO JKFFRX1
+    PIN CK
+        AntennaGateArea 0.1692 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.162 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.1116 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.774 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.7395 ;
+    END QN
+END JKFFRX1
+MACRO JKFFRX2
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.234 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.1116 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.2835 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.199 ;
+    END QN
+END JKFFRX2
+MACRO JKFFRX4
+    PIN CK
+        AntennaGateArea 0.2988 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4176 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.162 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.3077 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3077 ;
+    END QN
+END JKFFRX4
+MACRO JKFFRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.198 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.56 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5277 ;
+    END QN
+END JKFFRXL
+MACRO JKFFSX1
+    PIN CK
+        AntennaGateArea 0.1692 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.108 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6584 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3744 ;
+    END SN
+END JKFFSX1
+MACRO JKFFSX2
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.108 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.239 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2857 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5436 ;
+    END SN
+END JKFFSX2
+MACRO JKFFSX4
+    PIN CK
+        AntennaGateArea 0.2628 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.1296 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.4233 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4233 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.9648 ;
+    END SN
+END JKFFSX4
+MACRO JKFFSXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN J
+        AntennaGateArea 0.198 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2808 ;
+    END SN
+END JKFFSXL
+MACRO JKFFSRX1
+    PIN CK
+        AntennaGateArea 0.1692 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.162 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.108 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.84 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6384 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.3492 ;
+    END SN
+END JKFFSRX1
+MACRO JKFFSRX2
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.27 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.126 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5688 ;
+    END SN
+END JKFFSRX2
+MACRO JKFFSRX4
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.27 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.126 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 1.325 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3142 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5688 ;
+    END SN
+END JKFFSRX4
+MACRO JKFFSRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN J
+        AntennaGateArea 0.198 ;
+    END J
+    PIN K
+        AntennaGateArea 0.1548 ;
+    END K
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.288 ;
+    END SN
+END JKFFSRXL
+MACRO MX2X1
+    PIN A
+        AntennaGateArea 0.216 ;
+    END A
+    PIN B
+        AntennaGateArea 0.216 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.792 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.3456 ;
+    END S0
+END MX2X1
+MACRO MX2X2
+    PIN A
+        AntennaGateArea 0.4176 ;
+    END A
+    PIN B
+        AntennaGateArea 0.3996 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.4256 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.5868 ;
+    END S0
+END MX2X2
+MACRO MX2X4
+    PIN A
+        AntennaGateArea 0.5448 ;
+    END A
+    PIN B
+        AntennaGateArea 0.4698 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.6248 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.7254 ;
+    END S0
+END MX2X4
+MACRO MX2XL
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1296 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.5088 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.3816 ;
+    END S0
+END MX2XL
+MACRO MX4X1
+    PIN A
+        AntennaGateArea 0.324 ;
+    END A
+    PIN B
+        AntennaGateArea 0.324 ;
+    END B
+    PIN C
+        AntennaGateArea 0.324 ;
+    END C
+    PIN D
+        AntennaGateArea 0.324 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.726 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.9108 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.4536 ;
+    END S1
+END MX4X1
+MACRO MX4X2
+    PIN A
+        AntennaGateArea 0.5346 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5346 ;
+    END B
+    PIN C
+        AntennaGateArea 0.5346 ;
+    END C
+    PIN D
+        AntennaGateArea 0.5346 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.6632 ;
+    END Y
+    PIN S0
+        AntennaGateArea 1.5048 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.7488 ;
+    END S1
+END MX4X2
+MACRO MX4X4
+    PIN A
+        AntennaGateArea 0.5346 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5346 ;
+    END B
+    PIN C
+        AntennaGateArea 0.5346 ;
+    END C
+    PIN D
+        AntennaGateArea 0.5346 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.6075 ;
+    END Y
+    PIN S0
+        AntennaGateArea 1.5048 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.7488 ;
+    END S1
+END MX4X4
+MACRO MX4XL
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1296 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1296 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.5088 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.6336 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.3816 ;
+    END S1
+END MX4XL
+MACRO MXI2X1
+    PIN A
+        AntennaGateArea 0.2988 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2988 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.0028 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.4356 ;
+    END S0
+END MXI2X1
+MACRO MXI2X2
+    PIN A
+        AntennaGateArea 0.5485 ;
+    END A
+    PIN B
+        AntennaGateArea 0.4957 ;
+    END B
+    PIN Y
+        AntennaDiffArea 2.0547 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.7218 ;
+    END S0
+END MXI2X2
+MACRO MXI2X4
+    PIN A
+        AntennaGateArea 1.104 ;
+    END A
+    PIN B
+        AntennaGateArea 1.104 ;
+    END B
+    PIN Y
+        AntennaDiffArea 4.3236 ;
+    END Y
+    PIN S0
+        AntennaGateArea 1.5493 ;
+    END S0
+END MXI2X4
+MACRO MXI2XL
+    PIN A
+        AntennaGateArea 0.1908 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1296 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.8456 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.3816 ;
+    END S0
+END MXI2XL
+MACRO MXI4X1
+    PIN A
+        AntennaGateArea 0.1692 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1692 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1692 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1692 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.768 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.4716 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.3456 ;
+    END S1
+END MXI4X1
+MACRO MXI4X2
+    PIN A
+        AntennaGateArea 0.342 ;
+    END A
+    PIN B
+        AntennaGateArea 0.342 ;
+    END B
+    PIN C
+        AntennaGateArea 0.342 ;
+    END C
+    PIN D
+        AntennaGateArea 0.3312 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.6284 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.954 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.6012 ;
+    END S1
+END MXI4X2
+MACRO MXI4X4
+    PIN A
+        AntennaGateArea 0.4435 ;
+    END A
+    PIN B
+        AntennaGateArea 0.4363 ;
+    END B
+    PIN C
+        AntennaGateArea 0.4435 ;
+    END C
+    PIN D
+        AntennaGateArea 0.4345 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.6038 ;
+    END Y
+    PIN S0
+        AntennaGateArea 1.22 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.738 ;
+    END S1
+END MXI4X4
+MACRO MXI4XL
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1296 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1296 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.5428 ;
+    END Y
+    PIN S0
+        AntennaGateArea 0.6336 ;
+    END S0
+    PIN S1
+        AntennaGateArea 0.3816 ;
+    END S1
+END MXI4XL
+MACRO NAND2X1
+    PIN A
+        AntennaGateArea 0.3024 ;
+    END A
+    PIN B
+        AntennaGateArea 0.3024 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.8649 ;
+    END Y
+END NAND2X1
+MACRO NAND2X2
+    PIN A
+        AntennaGateArea 0.6228 ;
+    END A
+    PIN B
+        AntennaGateArea 0.6228 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.3592 ;
+    END Y
+END NAND2X2
+MACRO NAND2X4
+    PIN A
+        AntennaGateArea 1.2096 ;
+    END A
+    PIN B
+        AntennaGateArea 1.2096 ;
+    END B
+    PIN Y
+        AntennaDiffArea 2.7529 ;
+    END Y
+END NAND2X4
+MACRO NAND2XL
+    PIN A
+        AntennaGateArea 0.216 ;
+    END A
+    PIN B
+        AntennaGateArea 0.216 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.6144 ;
+    END Y
+END NAND2XL
+MACRO NAND2BX1
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.306 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.87 ;
+    END Y
+END NAND2BX1
+MACRO NAND2BX2
+    PIN AN
+        AntennaGateArea 0.2412 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.6138 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.3285 ;
+    END Y
+END NAND2BX2
+MACRO NAND2BX4
+    PIN AN
+        AntennaGateArea 0.4878 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.2096 ;
+    END B
+    PIN Y
+        AntennaDiffArea 2.7914 ;
+    END Y
+END NAND2BX4
+MACRO NAND2BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.216 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.6072 ;
+    END Y
+END NAND2BXL
+MACRO NAND3X1
+    PIN A
+        AntennaGateArea 0.3546 ;
+    END A
+    PIN B
+        AntennaGateArea 0.3546 ;
+    END B
+    PIN C
+        AntennaGateArea 0.3546 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.3366 ;
+    END Y
+END NAND3X1
+MACRO NAND3X2
+    PIN A
+        AntennaGateArea 0.6732 ;
+    END A
+    PIN B
+        AntennaGateArea 0.6732 ;
+    END B
+    PIN C
+        AntennaGateArea 0.6732 ;
+    END C
+    PIN Y
+        AntennaDiffArea 2.0923 ;
+    END Y
+END NAND3X2
+MACRO NAND3X4
+    PIN A
+        AntennaGateArea 1.0548 ;
+    END A
+    PIN B
+        AntennaGateArea 1.0548 ;
+    END B
+    PIN C
+        AntennaGateArea 1.0548 ;
+    END C
+    PIN Y
+        AntennaDiffArea 3.0847 ;
+    END Y
+END NAND3X4
+MACRO NAND3XL
+    PIN A
+        AntennaGateArea 0.234 ;
+    END A
+    PIN B
+        AntennaGateArea 0.234 ;
+    END B
+    PIN C
+        AntennaGateArea 0.234 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.4176 ;
+    END Y
+END NAND3XL
+MACRO NAND3BX1
+    PIN AN
+        AntennaGateArea 0.1332 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.3528 ;
+    END B
+    PIN C
+        AntennaGateArea 0.3528 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.5742 ;
+    END Y
+END NAND3BX1
+MACRO NAND3BX2
+    PIN AN
+        AntennaGateArea 0.27 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.6732 ;
+    END B
+    PIN C
+        AntennaGateArea 0.6732 ;
+    END C
+    PIN Y
+        AntennaDiffArea 2.0923 ;
+    END Y
+END NAND3BX2
+MACRO NAND3BX4
+    PIN AN
+        AntennaGateArea 0.504 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.0638 ;
+    END B
+    PIN C
+        AntennaGateArea 1.062 ;
+    END C
+    PIN Y
+        AntennaDiffArea 3.0993 ;
+    END Y
+END NAND3BX4
+MACRO NAND3BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.234 ;
+    END B
+    PIN C
+        AntennaGateArea 0.234 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.1206 ;
+    END Y
+END NAND3BXL
+MACRO NAND4X1
+    PIN A
+        AntennaGateArea 0.36 ;
+    END A
+    PIN B
+        AntennaGateArea 0.36 ;
+    END B
+    PIN C
+        AntennaGateArea 0.36 ;
+    END C
+    PIN D
+        AntennaGateArea 0.36 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.3782 ;
+    END Y
+END NAND4X1
+MACRO NAND4X2
+    PIN A
+        AntennaGateArea 0.702 ;
+    END A
+    PIN B
+        AntennaGateArea 0.702 ;
+    END B
+    PIN C
+        AntennaGateArea 0.702 ;
+    END C
+    PIN D
+        AntennaGateArea 0.702 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.6499 ;
+    END Y
+END NAND4X2
+MACRO NAND4X4
+    PIN A
+        AntennaGateArea 1.404 ;
+    END A
+    PIN B
+        AntennaGateArea 1.404 ;
+    END B
+    PIN C
+        AntennaGateArea 1.404 ;
+    END C
+    PIN D
+        AntennaGateArea 1.404 ;
+    END D
+    PIN Y
+        AntennaDiffArea 5.2998 ;
+    END Y
+END NAND4X4
+MACRO NAND4XL
+    PIN A
+        AntennaGateArea 0.2448 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2448 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2448 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2448 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.0368 ;
+    END Y
+END NAND4XL
+MACRO NAND4BX1
+    PIN AN
+        AntennaGateArea 0.1332 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.36 ;
+    END B
+    PIN C
+        AntennaGateArea 0.36 ;
+    END C
+    PIN D
+        AntennaGateArea 0.36 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.3574 ;
+    END Y
+END NAND4BX1
+MACRO NAND4BX2
+    PIN AN
+        AntennaGateArea 0.2772 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.702 ;
+    END B
+    PIN C
+        AntennaGateArea 0.702 ;
+    END C
+    PIN D
+        AntennaGateArea 0.702 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.6499 ;
+    END Y
+END NAND4BX2
+MACRO NAND4BX4
+    PIN AN
+        AntennaGateArea 0.5472 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.404 ;
+    END B
+    PIN C
+        AntennaGateArea 1.404 ;
+    END C
+    PIN D
+        AntennaGateArea 1.404 ;
+    END D
+    PIN Y
+        AntennaDiffArea 5.2998 ;
+    END Y
+END NAND4BX4
+MACRO NAND4BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.2448 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2448 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2448 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.9888 ;
+    END Y
+END NAND4BXL
+MACRO NAND4BBX1
+    PIN AN
+        AntennaGateArea 0.1332 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.1332 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.36 ;
+    END C
+    PIN D
+        AntennaGateArea 0.36 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.3574 ;
+    END Y
+END NAND4BBX1
+MACRO NAND4BBX2
+    PIN AN
+        AntennaGateArea 0.2772 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.2772 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.702 ;
+    END C
+    PIN D
+        AntennaGateArea 0.702 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.6499 ;
+    END Y
+END NAND4BBX2
+MACRO NAND4BBX4
+    PIN AN
+        AntennaGateArea 0.5472 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.5508 ;
+    END BN
+    PIN C
+        AntennaGateArea 1.404 ;
+    END C
+    PIN D
+        AntennaGateArea 1.404 ;
+    END D
+    PIN Y
+        AntennaDiffArea 5.2998 ;
+    END Y
+END NAND4BBX4
+MACRO NAND4BBXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.1296 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.2448 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2448 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.04 ;
+    END Y
+END NAND4BBXL
+MACRO NOR2X1
+    PIN A
+        AntennaGateArea 0.324 ;
+    END A
+    PIN B
+        AntennaGateArea 0.324 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.9 ;
+    END Y
+END NOR2X1
+MACRO NOR2X2
+    PIN A
+        AntennaGateArea 0.648 ;
+    END A
+    PIN B
+        AntennaGateArea 0.648 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.296 ;
+    END Y
+END NOR2X2
+MACRO NOR2X4
+    PIN A
+        AntennaGateArea 1.2888 ;
+    END A
+    PIN B
+        AntennaGateArea 1.2888 ;
+    END B
+    PIN Y
+        AntennaDiffArea 2.8236 ;
+    END Y
+END NOR2X4
+MACRO NOR2XL
+    PIN A
+        AntennaGateArea 0.2232 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2232 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.6596 ;
+    END Y
+END NOR2XL
+MACRO NOR2BX1
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.324 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.9 ;
+    END Y
+END NOR2BX1
+MACRO NOR2BX2
+    PIN AN
+        AntennaGateArea 0.2628 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.648 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.296 ;
+    END Y
+END NOR2BX2
+MACRO NOR2BX4
+    PIN AN
+        AntennaGateArea 0.5058 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.2924 ;
+    END B
+    PIN Y
+        AntennaDiffArea 2.8126 ;
+    END Y
+END NOR2BX4
+MACRO NOR2BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.2268 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.63 ;
+    END Y
+END NOR2BXL
+MACRO NOR3X1
+    PIN A
+        AntennaGateArea 0.36 ;
+    END A
+    PIN B
+        AntennaGateArea 0.36 ;
+    END B
+    PIN C
+        AntennaGateArea 0.36 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.284 ;
+    END Y
+END NOR3X1
+MACRO NOR3X2
+    PIN A
+        AntennaGateArea 0.72 ;
+    END A
+    PIN B
+        AntennaGateArea 0.72 ;
+    END B
+    PIN C
+        AntennaGateArea 0.72 ;
+    END C
+    PIN Y
+        AntennaDiffArea 2.0125 ;
+    END Y
+END NOR3X2
+MACRO NOR3X4
+    PIN A
+        AntennaGateArea 1.188 ;
+    END A
+    PIN B
+        AntennaGateArea 1.188 ;
+    END B
+    PIN C
+        AntennaGateArea 1.188 ;
+    END C
+    PIN Y
+        AntennaDiffArea 3.2028 ;
+    END Y
+END NOR3X4
+MACRO NOR3XL
+    PIN A
+        AntennaGateArea 0.252 ;
+    END A
+    PIN B
+        AntennaGateArea 0.252 ;
+    END B
+    PIN C
+        AntennaGateArea 0.252 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.898 ;
+    END Y
+END NOR3XL
+MACRO NOR3BX1
+    PIN AN
+        AntennaGateArea 0.144 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.36 ;
+    END B
+    PIN C
+        AntennaGateArea 0.36 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.287 ;
+    END Y
+END NOR3BX1
+MACRO NOR3BX2
+    PIN AN
+        AntennaGateArea 0.288 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.72 ;
+    END B
+    PIN C
+        AntennaGateArea 0.72 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.98 ;
+    END Y
+END NOR3BX2
+MACRO NOR3BX4
+    PIN AN
+        AntennaGateArea 0.4896 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.2312 ;
+    END B
+    PIN C
+        AntennaGateArea 1.2312 ;
+    END C
+    PIN Y
+        AntennaDiffArea 3.3423 ;
+    END Y
+END NOR3BX4
+MACRO NOR3BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.252 ;
+    END B
+    PIN C
+        AntennaGateArea 0.252 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.9009 ;
+    END Y
+END NOR3BXL
+MACRO NOR4X1
+    PIN A
+        AntennaGateArea 0.4032 ;
+    END A
+    PIN B
+        AntennaGateArea 0.4032 ;
+    END B
+    PIN C
+        AntennaGateArea 0.4032 ;
+    END C
+    PIN D
+        AntennaGateArea 0.4032 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.3862 ;
+    END Y
+END NOR4X1
+MACRO NOR4X2
+    PIN A
+        AntennaGateArea 0.8064 ;
+    END A
+    PIN B
+        AntennaGateArea 0.8064 ;
+    END B
+    PIN C
+        AntennaGateArea 0.8064 ;
+    END C
+    PIN D
+        AntennaGateArea 0.8064 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.1876 ;
+    END Y
+END NOR4X2
+MACRO NOR4X4
+    PIN A
+        AntennaGateArea 1.4256 ;
+    END A
+    PIN B
+        AntennaGateArea 1.4256 ;
+    END B
+    PIN C
+        AntennaGateArea 1.4256 ;
+    END C
+    PIN D
+        AntennaGateArea 1.4256 ;
+    END D
+    PIN Y
+        AntennaDiffArea 3.9387 ;
+    END Y
+END NOR4X4
+MACRO NOR4XL
+    PIN A
+        AntennaGateArea 0.2844 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2844 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2844 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2844 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.0125 ;
+    END Y
+END NOR4XL
+MACRO NOR4BX1
+    PIN AN
+        AntennaGateArea 0.162 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.3852 ;
+    END B
+    PIN C
+        AntennaGateArea 0.3852 ;
+    END C
+    PIN D
+        AntennaGateArea 0.3852 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.3907 ;
+    END Y
+END NOR4BX1
+MACRO NOR4BX2
+    PIN AN
+        AntennaGateArea 0.324 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.8028 ;
+    END B
+    PIN C
+        AntennaGateArea 0.8028 ;
+    END C
+    PIN D
+        AntennaGateArea 0.8028 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.16 ;
+    END Y
+END NOR4BX2
+MACRO NOR4BX4
+    PIN AN
+        AntennaGateArea 0.5436 ;
+    END AN
+    PIN B
+        AntennaGateArea 1.4256 ;
+    END B
+    PIN C
+        AntennaGateArea 1.4256 ;
+    END C
+    PIN D
+        AntennaGateArea 1.4256 ;
+    END D
+    PIN Y
+        AntennaDiffArea 3.9333 ;
+    END Y
+END NOR4BX4
+MACRO NOR4BXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN B
+        AntennaGateArea 0.2844 ;
+    END B
+    PIN C
+        AntennaGateArea 0.2844 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2844 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.0104 ;
+    END Y
+END NOR4BXL
+MACRO NOR4BBX1
+    PIN AN
+        AntennaGateArea 0.162 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.162 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.4032 ;
+    END C
+    PIN D
+        AntennaGateArea 0.4032 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.4382 ;
+    END Y
+END NOR4BBX1
+MACRO NOR4BBX2
+    PIN AN
+        AntennaGateArea 0.324 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.324 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.8064 ;
+    END C
+    PIN D
+        AntennaGateArea 0.8064 ;
+    END D
+    PIN Y
+        AntennaDiffArea 2.1816 ;
+    END Y
+END NOR4BBX2
+MACRO NOR4BBX4
+    PIN AN
+        AntennaGateArea 0.5436 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.5436 ;
+    END BN
+    PIN C
+        AntennaGateArea 1.4256 ;
+    END C
+    PIN D
+        AntennaGateArea 1.4256 ;
+    END D
+    PIN Y
+        AntennaDiffArea 3.9264 ;
+    END Y
+END NOR4BBX4
+MACRO NOR4BBXL
+    PIN AN
+        AntennaGateArea 0.1296 ;
+    END AN
+    PIN BN
+        AntennaGateArea 0.1296 ;
+    END BN
+    PIN C
+        AntennaGateArea 0.2844 ;
+    END C
+    PIN D
+        AntennaGateArea 0.2844 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.0125 ;
+    END Y
+END NOR4BBXL
+MACRO OAI211X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.3312 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.3348 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.686 ;
+    END Y
+END OAI211X1
+MACRO OAI211X2
+    PIN A0
+        AntennaGateArea 0.774 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7704 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.6516 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.6516 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 2.7184 ;
+    END Y
+END OAI211X2
+MACRO OAI211X4
+    PIN A0
+        AntennaGateArea 0.2448 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2448 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2124 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.2124 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.3019 ;
+    END Y
+END OAI211X4
+MACRO OAI211XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.234 ;
+    END B0
+    PIN C0
+        AntennaGateArea 0.234 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.1128 ;
+    END Y
+END OAI211XL
+MACRO OAI21X1
+    PIN A0
+        AntennaGateArea 0.36 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.36 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.306 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.966 ;
+    END Y
+END OAI21X1
+MACRO OAI21X2
+    PIN A0
+        AntennaGateArea 0.7164 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7164 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.6084 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 2.0166 ;
+    END Y
+END OAI21X2
+MACRO OAI21X4
+    PIN A0
+        AntennaGateArea 1.44 ;
+    END A0
+    PIN A1
+        AntennaGateArea 1.44 ;
+    END A1
+    PIN B0
+        AntennaGateArea 1.224 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 3.005 ;
+    END Y
+END OAI21X4
+MACRO OAI21XL
+    PIN A0
+        AntennaGateArea 0.252 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.252 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2034 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.8198 ;
+    END Y
+END OAI21XL
+MACRO OAI221X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.3888 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.3888 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.3348 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.5408 ;
+    END Y
+END OAI221X1
+MACRO OAI221X2
+    PIN A0
+        AntennaGateArea 0.774 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.774 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.7776 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7776 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.6696 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 2.3099 ;
+    END Y
+END OAI221X2
+MACRO OAI221X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2484 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2484 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.216 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.566 ;
+    END Y
+END OAI221X4
+MACRO OAI221XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.27 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.27 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.234 ;
+    END C0
+    PIN Y
+        AntennaDiffArea 1.0776 ;
+    END Y
+END OAI221XL
+MACRO OAI222X1
+    PIN A0
+        AntennaGateArea 0.3888 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.3888 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.3888 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.3888 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.3888 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.3888 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.7424 ;
+    END Y
+END OAI222X1
+MACRO OAI222X2
+    PIN A0
+        AntennaGateArea 0.7884 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7884 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.774 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.774 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.7776 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.7776 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 3.0465 ;
+    END Y
+END OAI222X2
+MACRO OAI222X4
+    PIN A0
+        AntennaGateArea 0.2448 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2448 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.2448 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2448 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.2448 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.2448 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.566 ;
+    END Y
+END OAI222X4
+MACRO OAI222XL
+    PIN A0
+        AntennaGateArea 0.27 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.27 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.27 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.27 ;
+    END B1
+    PIN C0
+        AntennaGateArea 0.27 ;
+    END C0
+    PIN C1
+        AntennaGateArea 0.27 ;
+    END C1
+    PIN Y
+        AntennaDiffArea 1.2132 ;
+    END Y
+END OAI222XL
+MACRO OAI22X1
+    PIN A0
+        AntennaGateArea 0.36 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.36 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.08 ;
+    END Y
+END OAI22X1
+MACRO OAI22X2
+    PIN A0
+        AntennaGateArea 0.7128 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7128 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.7128 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7128 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 2.6424 ;
+    END Y
+END OAI22X2
+MACRO OAI22X4
+    PIN A0
+        AntennaGateArea 1.4256 ;
+    END A0
+    PIN A1
+        AntennaGateArea 1.4256 ;
+    END A1
+    PIN B0
+        AntennaGateArea 1.4256 ;
+    END B0
+    PIN B1
+        AntennaGateArea 1.4256 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 4.858 ;
+    END Y
+END OAI22X4
+MACRO OAI22XL
+    PIN A0
+        AntennaGateArea 0.252 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.252 ;
+    END A1
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.756 ;
+    END Y
+END OAI22XL
+MACRO OAI2BB1X1
+    PIN A0N
+        AntennaGateArea 0.1368 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1368 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.306 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.87 ;
+    END Y
+END OAI2BB1X1
+MACRO OAI2BB1X2
+    PIN A0N
+        AntennaGateArea 0.2772 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.2772 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.612 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.2184 ;
+    END Y
+END OAI2BB1X2
+MACRO OAI2BB1X4
+    PIN A0N
+        AntennaGateArea 0.5238 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.5238 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 1.2204 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 2.9289 ;
+    END Y
+END OAI2BB1X4
+MACRO OAI2BB1XL
+    PIN A0N
+        AntennaGateArea 0.1404 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1404 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.216 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.6144 ;
+    END Y
+END OAI2BB1XL
+MACRO OAI2BB2X1
+    PIN A0N
+        AntennaGateArea 0.1368 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1368 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.966 ;
+    END Y
+END OAI2BB2X1
+MACRO OAI2BB2X2
+    PIN A0N
+        AntennaGateArea 0.27 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.27 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.7164 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7164 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.6272 ;
+    END Y
+END OAI2BB2X2
+MACRO OAI2BB2X4
+    PIN A0N
+        AntennaGateArea 0.5544 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.5544 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 1.4328 ;
+    END B0
+    PIN B1
+        AntennaGateArea 1.4328 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 3.2934 ;
+    END Y
+END OAI2BB2X4
+MACRO OAI2BB2XL
+    PIN A0N
+        AntennaGateArea 0.1404 ;
+    END A0N
+    PIN A1N
+        AntennaGateArea 0.1404 ;
+    END A1N
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.6784 ;
+    END Y
+END OAI2BB2XL
+MACRO OAI31X1
+    PIN A0
+        AntennaGateArea 0.396 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.396 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.396 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.306 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.03 ;
+    END Y
+END OAI31X1
+MACRO OAI31X2
+    PIN A0
+        AntennaGateArea 0.792 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.792 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.792 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.6084 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.6686 ;
+    END Y
+END OAI31X2
+MACRO OAI31X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2484 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.1944 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 1.316 ;
+    END Y
+END OAI31X4
+MACRO OAI31XL
+    PIN A0
+        AntennaGateArea 0.2772 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2772 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2772 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.216 ;
+    END B0
+    PIN Y
+        AntennaDiffArea 0.7232 ;
+    END Y
+END OAI31XL
+MACRO OAI32X1
+    PIN A0
+        AntennaGateArea 0.396 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.396 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.396 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.36 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.36 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.144 ;
+    END Y
+END OAI32X1
+MACRO OAI32X2
+    PIN A0
+        AntennaGateArea 0.7776 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7776 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.7776 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.7056 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7056 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 2.7358 ;
+    END Y
+END OAI32X2
+MACRO OAI32X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2484 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2268 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2268 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 1.316 ;
+    END Y
+END OAI32X4
+MACRO OAI32XL
+    PIN A0
+        AntennaGateArea 0.2772 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2772 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2772 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.252 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.252 ;
+    END B1
+    PIN Y
+        AntennaDiffArea 0.8008 ;
+    END Y
+END OAI32XL
+MACRO OAI33X1
+    PIN A0
+        AntennaGateArea 0.396 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.396 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.396 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.396 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.396 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.396 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.621 ;
+    END Y
+END OAI33X1
+MACRO OAI33X2
+    PIN A0
+        AntennaGateArea 0.7776 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.7776 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.7776 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.7776 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.7776 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.7776 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 3.1763 ;
+    END Y
+END OAI33X2
+MACRO OAI33X4
+    PIN A0
+        AntennaGateArea 0.2484 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2484 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2484 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2484 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2484 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.2484 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.316 ;
+    END Y
+END OAI33X4
+MACRO OAI33XL
+    PIN A0
+        AntennaGateArea 0.2772 ;
+    END A0
+    PIN A1
+        AntennaGateArea 0.2772 ;
+    END A1
+    PIN A2
+        AntennaGateArea 0.2772 ;
+    END A2
+    PIN B0
+        AntennaGateArea 0.2772 ;
+    END B0
+    PIN B1
+        AntennaGateArea 0.2772 ;
+    END B1
+    PIN B2
+        AntennaGateArea 0.2772 ;
+    END B2
+    PIN Y
+        AntennaDiffArea 1.1004 ;
+    END Y
+END OAI33XL
+MACRO OR2X1
+    PIN A
+        AntennaGateArea 0.1548 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1548 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.7515 ;
+    END Y
+END OR2X1
+MACRO OR2X2
+    PIN A
+        AntennaGateArea 0.2592 ;
+    END A
+    PIN B
+        AntennaGateArea 0.2592 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.392 ;
+    END Y
+END OR2X2
+MACRO OR2X4
+    PIN A
+        AntennaGateArea 0.4752 ;
+    END A
+    PIN B
+        AntennaGateArea 0.4752 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.316 ;
+    END Y
+END OR2X4
+MACRO OR2XL
+    PIN A
+        AntennaGateArea 0.1548 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1548 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.5246 ;
+    END Y
+END OR2XL
+MACRO OR3X1
+    PIN A
+        AntennaGateArea 0.1728 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1728 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1728 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.774 ;
+    END Y
+END OR3X1
+MACRO OR3X2
+    PIN A
+        AntennaGateArea 0.288 ;
+    END A
+    PIN B
+        AntennaGateArea 0.288 ;
+    END B
+    PIN C
+        AntennaGateArea 0.288 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.4112 ;
+    END Y
+END OR3X2
+MACRO OR3X4
+    PIN A
+        AntennaGateArea 0.576 ;
+    END A
+    PIN B
+        AntennaGateArea 0.576 ;
+    END B
+    PIN C
+        AntennaGateArea 0.576 ;
+    END C
+    PIN Y
+        AntennaDiffArea 1.5542 ;
+    END Y
+END OR3X4
+MACRO OR3XL
+    PIN A
+        AntennaGateArea 0.1728 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1728 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1728 ;
+    END C
+    PIN Y
+        AntennaDiffArea 0.5088 ;
+    END Y
+END OR3XL
+MACRO OR4X1
+    PIN A
+        AntennaGateArea 0.1908 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1908 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1908 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1908 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END OR4X1
+MACRO OR4X2
+    PIN A
+        AntennaGateArea 0.324 ;
+    END A
+    PIN B
+        AntennaGateArea 0.324 ;
+    END B
+    PIN C
+        AntennaGateArea 0.324 ;
+    END C
+    PIN D
+        AntennaGateArea 0.324 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.4112 ;
+    END Y
+END OR4X2
+MACRO OR4X4
+    PIN A
+        AntennaGateArea 0.648 ;
+    END A
+    PIN B
+        AntennaGateArea 0.648 ;
+    END B
+    PIN C
+        AntennaGateArea 0.648 ;
+    END C
+    PIN D
+        AntennaGateArea 0.648 ;
+    END D
+    PIN Y
+        AntennaDiffArea 1.4542 ;
+    END Y
+END OR4X4
+MACRO OR4XL
+    PIN A
+        AntennaGateArea 0.1908 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1908 ;
+    END B
+    PIN C
+        AntennaGateArea 0.1908 ;
+    END C
+    PIN D
+        AntennaGateArea 0.1908 ;
+    END D
+    PIN Y
+        AntennaDiffArea 0.5088 ;
+    END Y
+END OR4XL
+MACRO RSLATX1
+    PIN Q
+        AntennaDiffArea 0.7695 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.7275 ;
+    END QN
+    PIN R
+        AntennaGateArea 0.1296 ;
+    END R
+    PIN S
+        AntennaGateArea 0.1296 ;
+    END S
+END RSLATX1
+MACRO RSLATX2
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4296 ;
+    END QN
+    PIN R
+        AntennaGateArea 0.1692 ;
+    END R
+    PIN S
+        AntennaGateArea 0.1692 ;
+    END S
+END RSLATX2
+MACRO RSLATX4
+    PIN Q
+        AntennaDiffArea 1.316 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.316 ;
+    END QN
+    PIN R
+        AntennaGateArea 0.3492 ;
+    END R
+    PIN S
+        AntennaGateArea 0.3492 ;
+    END S
+END RSLATX4
+MACRO RSLATXL
+    PIN Q
+        AntennaDiffArea 0.5109 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN R
+        AntennaGateArea 0.1296 ;
+    END R
+    PIN S
+        AntennaGateArea 0.1296 ;
+    END S
+END RSLATXL
+MACRO RSLATNX1
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END RSLATNX1
+MACRO RSLATNX2
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+    PIN RN
+        AntennaGateArea 0.1908 ;
+    END RN
+    PIN SN
+        AntennaGateArea 0.1908 ;
+    END SN
+END RSLATNX2
+MACRO RSLATNX4
+    PIN Q
+        AntennaDiffArea 1.4856 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5984 ;
+    END QN
+    PIN RN
+        AntennaGateArea 0.3852 ;
+    END RN
+    PIN SN
+        AntennaGateArea 0.3852 ;
+    END SN
+END RSLATNX4
+MACRO RSLATNXL
+    PIN Q
+        AntennaDiffArea 0.528 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5728 ;
+    END QN
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END RSLATNXL
+MACRO SDFFX1
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5224 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.936 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFX1
+MACRO SDFFX2
+    PIN CK
+        AntennaGateArea 0.2772 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8456 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.81 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2592 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFX2
+MACRO SDFFX4
+    PIN CK
+        AntennaGateArea 0.4788 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.234 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.5876 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5876 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.324 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFX4
+MACRO SDFFXL
+    PIN CK
+        AntennaGateArea 0.1332 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.442 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5216 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFXL
+MACRO SDFFHQX1
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5176 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFHQX1
+MACRO SDFFHQX2
+    PIN CK
+        AntennaGateArea 0.252 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1188 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8394 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2484 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFHQX2
+MACRO SDFFHQX4
+    PIN CK
+        AntennaGateArea 0.396 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1872 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.316 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2952 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFHQX4
+MACRO SDFFHQXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1764 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5344 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2808 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFHQXL
+MACRO SDFFNX1
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5224 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.936 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNX1
+MACRO SDFFNX2
+    PIN CKN
+        AntennaGateArea 0.2772 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8456 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.81 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2592 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNX2
+MACRO SDFFNX4
+    PIN CKN
+        AntennaGateArea 0.4788 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.234 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2747 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2731 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.324 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNX4
+MACRO SDFFNXL
+    PIN CKN
+        AntennaGateArea 0.1296 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.442 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5193 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNXL
+MACRO SDFFNRX1
+    PIN CKN
+        AntennaGateArea 0.18 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1116 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.756 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.7261 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2412 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNRX1
+MACRO SDFFNRX2
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.2268 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1116 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2303 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.1583 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2412 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNRX2
+MACRO SDFFNRX4
+    PIN CKN
+        AntennaGateArea 0.2772 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.396 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1548 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2691 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2691 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2772 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNRX4
+MACRO SDFFNRXL
+    PIN CKN
+        AntennaGateArea 0.1224 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5343 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNRXL
+MACRO SDFFNSX1
+    PIN CKN
+        AntennaGateArea 0.1836 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.786 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.774 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.3348 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSX1
+MACRO SDFFNSX2
+    PIN CKN
+        AntennaGateArea 0.18 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2765 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2765 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.522 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSX2
+MACRO SDFFNSX4
+    PIN CKN
+        AntennaGateArea 0.252 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4233 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4233 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2592 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.9288 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSX4
+MACRO SDFFNSXL
+    PIN CKN
+        AntennaGateArea 0.1296 ;
+    END CKN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5384 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.2808 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSXL
+MACRO SDFFNSRX1
+    PIN CKN
+        AntennaGateArea 0.18 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.819 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.3312 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSRX1
+MACRO SDFFNSRX2
+    PIN CKN
+        AntennaGateArea 0.1908 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1188 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2765 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2765 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2484 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.5328 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFNSRX2
+MACRO SDFFNSRX4
+    PIN CKN
+        AntennaGateArea 0.306 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.4644 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1872 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2852 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2852 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2988 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.9792 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1368 ;
+    END SI
+END SDFFNSRX4
+MACRO SDFFNSRXL
+    PIN CKN
+        AntennaGateArea 0.1368 ;
+    END CKN
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1692 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2772 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.288 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1368 ;
+    END SI
+END SDFFNSRXL
+MACRO SDFFRX1
+    PIN CK
+        AntennaGateArea 0.18 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1116 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.6496 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2412 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRX1
+MACRO SDFFRX2
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2268 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1116 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2303 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.1327 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2412 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRX2
+MACRO SDFFRX4
+    PIN CK
+        AntennaGateArea 0.2772 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.396 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1548 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2691 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2691 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2772 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRX4
+MACRO SDFFRXL
+    PIN CK
+        AntennaGateArea 0.1224 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5393 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRXL
+MACRO SDFFRHQX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2628 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1188 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.924 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2484 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRHQX1
+MACRO SDFFRHQX2
+    PIN CK
+        AntennaGateArea 0.2988 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.414 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1548 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.296 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2772 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRHQX2
+MACRO SDFFRHQX4
+    PIN CK
+        AntennaGateArea 0.4788 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.738 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2628 ;
+    END D
+    PIN Q
+        AntennaDiffArea 2.6352 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3384 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRHQX4
+MACRO SDFFRHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6804 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFRHQXL
+MACRO SDFFSX1
+    PIN CK
+        AntennaGateArea 0.1836 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.726 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.672 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.3348 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSX1
+MACRO SDFFSX2
+    PIN CK
+        AntennaGateArea 0.1836 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.0816 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.5256 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSX2
+MACRO SDFFSX4
+    PIN CK
+        AntennaGateArea 0.252 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3192 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3192 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2592 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.9252 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSX4
+MACRO SDFFSXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.2808 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSXL
+MACRO SDFFSHQX1
+    PIN CK
+        AntennaGateArea 0.198 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.934 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.5652 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSHQX1
+MACRO SDFFSHQX2
+    PIN CK
+        AntennaGateArea 0.27 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.1404 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2664 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.9396 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSHQX2
+MACRO SDFFSHQX4
+    PIN CK
+        AntennaGateArea 0.4428 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.2304 ;
+    END D
+    PIN Q
+        AntennaDiffArea 3.1228 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3204 ;
+    END SE
+    PIN SN
+        AntennaGateArea 1.6884 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSHQX4
+MACRO SDFFSHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6592 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.4968 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSHQXL
+MACRO SDFFSRX1
+    PIN CK
+        AntennaGateArea 0.18 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.8418 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.8985 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.3312 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRX1
+MACRO SDFFSRX2
+    PIN CK
+        AntennaGateArea 0.1908 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1188 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2661 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2348 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2484 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.5328 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRX2
+MACRO SDFFSRX4
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4644 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1872 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2852 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2852 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2988 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.9792 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1368 ;
+    END SI
+END SDFFSRX4
+MACRO SDFFSRXL
+    PIN CK
+        AntennaGateArea 0.1368 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1692 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.56 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2772 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.288 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1368 ;
+    END SI
+END SDFFSRXL
+MACRO SDFFSRHQX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.252 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1224 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.059 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.252 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.5688 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRHQX1
+MACRO SDFFSRHQX2
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.4356 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.18 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.9969 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.2916 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.954 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRHQX2
+MACRO SDFFSRHQX4
+    PIN CK
+        AntennaGateArea 0.5004 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.8136 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.3096 ;
+    END D
+    PIN Q
+        AntennaDiffArea 4.4476 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3672 ;
+    END SE
+    PIN SN
+        AntennaGateArea 1.7064 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRHQX4
+MACRO SDFFSRHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1296 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7465 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SN
+        AntennaGateArea 0.4968 ;
+    END SN
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFSRHQXL
+MACRO SDFFTRX1
+    PIN CK
+        AntennaGateArea 0.2016 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.108 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.108 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.712 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.732 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2376 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFTRX1
+MACRO SDFFTRX2
+    PIN CK
+        AntennaGateArea 0.288 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1368 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1368 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2144 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5792 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2664 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1368 ;
+    END SI
+END SDFFTRX2
+MACRO SDFFTRX4
+    PIN CK
+        AntennaGateArea 0.504 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.2412 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2412 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3017 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3017 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.324 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFTRX4
+MACRO SDFFTRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1944 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.1944 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5372 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.513 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.3024 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SDFFTRXL
+MACRO SEDFFHQX1
+    PIN CK
+        AntennaGateArea 0.252 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.1296 ;
+    END E
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.72 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.1296 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFHQX1
+MACRO SEDFFHQX2
+    PIN CK
+        AntennaGateArea 0.342 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.1296 ;
+    END E
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.267 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.1296 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFHQX2
+MACRO SEDFFHQX4
+    PIN CK
+        AntennaGateArea 0.522 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.1296 ;
+    END E
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3019 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.1296 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFHQX4
+MACRO SEDFFHQXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.1296 ;
+    END E
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN SE
+        AntennaGateArea 0.1296 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFHQXL
+MACRO SEDFFX1
+    PIN CK
+        AntennaGateArea 0.2052 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.2268 ;
+    END E
+    PIN D
+        AntennaGateArea 0.1008 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6828 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.792 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.234 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1008 ;
+    END SI
+END SEDFFX1
+MACRO SEDFFX2
+    PIN CK
+        AntennaGateArea 0.306 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.2664 ;
+    END E
+    PIN D
+        AntennaGateArea 0.1404 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3106 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3363 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2844 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1404 ;
+    END SI
+END SEDFFX2
+MACRO SEDFFX4
+    PIN CK
+        AntennaGateArea 0.522 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.3744 ;
+    END E
+    PIN D
+        AntennaGateArea 0.2376 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3265 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3137 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.396 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.2484 ;
+    END SI
+END SEDFFX4
+MACRO SEDFFXL
+    PIN CK
+        AntennaGateArea 0.126 ;
+    END CK
+    PIN E
+        AntennaGateArea 0.252 ;
+    END E
+    PIN D
+        AntennaGateArea 0.126 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.4904 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.252 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.126 ;
+    END SI
+END SEDFFXL
+MACRO SEDFFTRX1
+    PIN CK
+        AntennaGateArea 0.27 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.1332 ;
+    END E
+    PIN D
+        AntennaGateArea 0.216 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7245 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.723 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2844 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFTRX1
+MACRO SEDFFTRX2
+    PIN CK
+        AntennaGateArea 0.27 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.1332 ;
+    END E
+    PIN D
+        AntennaGateArea 0.216 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2355 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2802 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2844 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFTRX2
+MACRO SEDFFTRX4
+    PIN CK
+        AntennaGateArea 0.27 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.1332 ;
+    END E
+    PIN D
+        AntennaGateArea 0.216 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3055 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3079 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2844 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFTRX4
+MACRO SEDFFTRXL
+    PIN CK
+        AntennaGateArea 0.1296 ;
+    END CK
+    PIN RN
+        AntennaGateArea 0.1548 ;
+    END RN
+    PIN E
+        AntennaGateArea 0.1296 ;
+    END E
+    PIN D
+        AntennaGateArea 0.1296 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5088 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SE
+        AntennaGateArea 0.2844 ;
+    END SE
+    PIN SI
+        AntennaGateArea 0.1296 ;
+    END SI
+END SEDFFTRXL
+MACRO TBUFX12
+    PIN OE
+        AntennaGateArea 0.72 ;
+    END OE
+    PIN A
+        AntennaGateArea 1.3392 ;
+    END A
+    PIN Y
+        AntennaDiffArea 3.9131 ;
+    END Y
+END TBUFX12
+MACRO TBUFX16
+    PIN OE
+        AntennaGateArea 0.9396 ;
+    END OE
+    PIN A
+        AntennaGateArea 1.6452 ;
+    END A
+    PIN Y
+        AntennaDiffArea 5.243 ;
+    END Y
+END TBUFX16
+MACRO TBUFX1
+    PIN OE
+        AntennaGateArea 0.2592 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.756 ;
+    END Y
+END TBUFX1
+MACRO TBUFX20
+    PIN OE
+        AntennaGateArea 1.1952 ;
+    END OE
+    PIN A
+        AntennaGateArea 2.1816 ;
+    END A
+    PIN Y
+        AntennaDiffArea 6.5667 ;
+    END Y
+END TBUFX20
+MACRO TBUFX2
+    PIN OE
+        AntennaGateArea 0.2592 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.2124 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.3875 ;
+    END Y
+END TBUFX2
+MACRO TBUFX3
+    PIN OE
+        AntennaGateArea 0.27 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.324 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.9961 ;
+    END Y
+END TBUFX3
+MACRO TBUFX4
+    PIN OE
+        AntennaGateArea 0.306 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.432 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.5876 ;
+    END Y
+END TBUFX4
+MACRO TBUFX8
+    PIN OE
+        AntennaGateArea 0.4788 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.8496 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.874 ;
+    END Y
+END TBUFX8
+MACRO TBUFXL
+    PIN OE
+        AntennaGateArea 0.2376 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.5392 ;
+    END Y
+END TBUFXL
+MACRO TBUFIX12
+    PIN OE
+        AntennaGateArea 0.72 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.5148 ;
+    END A
+    PIN Y
+        AntennaDiffArea 4.0051 ;
+    END Y
+END TBUFIX12
+MACRO TBUFIX16
+    PIN OE
+        AntennaGateArea 0.936 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.6732 ;
+    END A
+    PIN Y
+        AntennaDiffArea 5.4848 ;
+    END Y
+END TBUFIX16
+MACRO TBUFIX1
+    PIN OE
+        AntennaGateArea 0.2736 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.36 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.96 ;
+    END Y
+END TBUFIX1
+MACRO TBUFIX20
+    PIN OE
+        AntennaGateArea 1.1952 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.846 ;
+    END A
+    PIN Y
+        AntennaDiffArea 6.7491 ;
+    END Y
+END TBUFIX20
+MACRO TBUFIX2
+    PIN OE
+        AntennaGateArea 0.4572 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.72 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.08 ;
+    END Y
+END TBUFIX2
+MACRO TBUFIX3
+    PIN OE
+        AntennaGateArea 0.27 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.1296 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.0037 ;
+    END Y
+END TBUFIX3
+MACRO TBUFIX4
+    PIN OE
+        AntennaGateArea 0.2916 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.1764 ;
+    END A
+    PIN Y
+        AntennaDiffArea 1.2349 ;
+    END Y
+END TBUFIX4
+MACRO TBUFIX8
+    PIN OE
+        AntennaGateArea 0.4788 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.342 ;
+    END A
+    PIN Y
+        AntennaDiffArea 2.6344 ;
+    END Y
+END TBUFIX8
+MACRO TBUFIXL
+    PIN OE
+        AntennaGateArea 0.2772 ;
+    END OE
+    PIN A
+        AntennaGateArea 0.3636 ;
+    END A
+    PIN Y
+        AntennaDiffArea 0.9696 ;
+    END Y
+END TBUFIXL
+MACRO TIEHI
+    PIN Y
+        AntennaDiffArea 0.48 ;
+    END Y
+END TIEHI
+MACRO TIELO
+    PIN Y
+        AntennaDiffArea 0.2688 ;
+    END Y
+END TIELO
+MACRO TTLATX1
+    PIN G
+        AntennaGateArea 0.18 ;
+    END G
+    PIN OE
+        AntennaGateArea 0.3384 ;
+    END OE
+    PIN D
+        AntennaGateArea 0.5076 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3407 ;
+    END Q
+END TTLATX1
+MACRO TTLATX2
+    PIN G
+        AntennaGateArea 0.306 ;
+    END G
+    PIN OE
+        AntennaGateArea 0.6948 ;
+    END OE
+    PIN D
+        AntennaGateArea 0.9576 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.566 ;
+    END Q
+END TTLATX2
+MACRO TTLATX4
+    PIN G
+        AntennaGateArea 0.5292 ;
+    END G
+    PIN OE
+        AntennaGateArea 1.1628 ;
+    END OE
+    PIN D
+        AntennaGateArea 0.9576 ;
+    END D
+    PIN Q
+        AntennaDiffArea 2.7373 ;
+    END Q
+END TTLATX4
+MACRO TTLATXL
+    PIN G
+        AntennaGateArea 0.126 ;
+    END G
+    PIN OE
+        AntennaGateArea 0.1764 ;
+    END OE
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.406 ;
+    END Q
+END TTLATXL
+MACRO TLATX1
+    PIN G
+        AntennaGateArea 0.18 ;
+    END G
+    PIN D
+        AntennaGateArea 0.3132 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.864 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.84 ;
+    END QN
+END TLATX1
+MACRO TLATX2
+    PIN G
+        AntennaGateArea 0.1908 ;
+    END G
+    PIN D
+        AntennaGateArea 0.5112 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.1773 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.5027 ;
+    END QN
+END TLATX2
+MACRO TLATX4
+    PIN G
+        AntennaGateArea 0.342 ;
+    END G
+    PIN D
+        AntennaGateArea 1.08 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2956 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2932 ;
+    END QN
+END TLATX4
+MACRO TLATXL
+    PIN G
+        AntennaGateArea 0.1296 ;
+    END G
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5382 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5424 ;
+    END QN
+END TLATXL
+MACRO TLATNX1
+    PIN GN
+        AntennaGateArea 0.18 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.3132 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.864 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.84 ;
+    END QN
+END TLATNX1
+MACRO TLATNX2
+    PIN GN
+        AntennaGateArea 0.1908 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.5112 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.1628 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4648 ;
+    END QN
+END TLATNX2
+MACRO TLATNX4
+    PIN GN
+        AntennaGateArea 0.342 ;
+    END GN
+    PIN D
+        AntennaGateArea 1.08 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2956 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.2932 ;
+    END QN
+END TLATNX4
+MACRO TLATNXL
+    PIN GN
+        AntennaGateArea 0.1296 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.252 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5382 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5424 ;
+    END QN
+END TLATNXL
+MACRO TLATNRX1
+    PIN GN
+        AntennaGateArea 0.1296 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.2556 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2268 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.744 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+END TLATNRX1
+MACRO TLATNRX2
+    PIN GN
+        AntennaGateArea 0.162 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.342 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.4212 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+END TLATNRX2
+MACRO TLATNRX4
+    PIN GN
+        AntennaGateArea 0.2628 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.504 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.7992 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3065 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3065 ;
+    END QN
+END TLATNRX4
+MACRO TLATNRXL
+    PIN GN
+        AntennaGateArea 0.1296 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.234 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.18 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5064 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+END TLATNRXL
+MACRO TLATNSX1
+    PIN GN
+        AntennaGateArea 0.18 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.2304 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7336 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.75 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATNSX1
+MACRO TLATNSX2
+    PIN GN
+        AntennaGateArea 0.18 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.4104 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.2672 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4508 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.18 ;
+    END SN
+END TLATNSX2
+MACRO TLATNSX4
+    PIN GN
+        AntennaGateArea 0.2772 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.7344 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3097 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3097 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2772 ;
+    END SN
+END TLATNSX4
+MACRO TLATNSXL
+    PIN GN
+        AntennaGateArea 0.1296 ;
+    END GN
+    PIN D
+        AntennaGateArea 0.1836 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.528 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.55 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATNSXL
+MACRO TLATNSRX1
+    PIN GN
+        AntennaGateArea 0.18 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.306 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2484 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7336 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.18 ;
+    END SN
+END TLATNSRX1
+MACRO TLATNSRX2
+    PIN GN
+        AntennaGateArea 0.1908 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.4716 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.4212 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2988 ;
+    END SN
+END TLATNSRX2
+MACRO TLATNSRX4
+    PIN GN
+        AntennaGateArea 0.306 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.864 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.8424 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3001 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3001 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5292 ;
+    END SN
+END TLATNSRX4
+MACRO TLATNSRXL
+    PIN GN
+        AntennaGateArea 0.1296 ;
+    END GN
+    PIN RN
+        AntennaGateArea 0.2592 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5256 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATNSRXL
+MACRO TLATRX1
+    PIN G
+        AntennaGateArea 0.1368 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.2556 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2268 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.6768 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+END TLATRX1
+MACRO TLATRX2
+    PIN G
+        AntennaGateArea 0.1692 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.342 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.4212 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3392 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+END TLATRX2
+MACRO TLATRX4
+    PIN G
+        AntennaGateArea 0.2772 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.504 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.7992 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3065 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3065 ;
+    END QN
+END TLATRX4
+MACRO TLATRXL
+    PIN G
+        AntennaGateArea 0.1296 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.234 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.18 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5256 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+END TLATRXL
+MACRO TLATSX1
+    PIN G
+        AntennaGateArea 0.18 ;
+    END G
+    PIN D
+        AntennaGateArea 0.2304 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7036 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.75 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATSX1
+MACRO TLATSX2
+    PIN G
+        AntennaGateArea 0.18 ;
+    END G
+    PIN D
+        AntennaGateArea 0.4104 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3932 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4508 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.18 ;
+    END SN
+END TLATSX2
+MACRO TLATSX4
+    PIN G
+        AntennaGateArea 0.2772 ;
+    END G
+    PIN D
+        AntennaGateArea 0.7344 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3097 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3097 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2772 ;
+    END SN
+END TLATSX4
+MACRO TLATSXL
+    PIN G
+        AntennaGateArea 0.1296 ;
+    END G
+    PIN D
+        AntennaGateArea 0.1836 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.528 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.55 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATSXL
+MACRO TLATSRX1
+    PIN G
+        AntennaGateArea 0.18 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.306 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.2484 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.7336 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.72 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.18 ;
+    END SN
+END TLATSRX1
+MACRO TLATSRX2
+    PIN G
+        AntennaGateArea 0.1908 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.4716 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.4212 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.4208 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.4208 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.2988 ;
+    END SN
+END TLATSRX2
+MACRO TLATSRX4
+    PIN G
+        AntennaGateArea 0.306 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.864 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.8424 ;
+    END D
+    PIN Q
+        AntennaDiffArea 1.3001 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 1.3001 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.5346 ;
+    END SN
+END TLATSRX4
+MACRO TLATSRXL
+    PIN G
+        AntennaGateArea 0.1296 ;
+    END G
+    PIN RN
+        AntennaGateArea 0.2592 ;
+    END RN
+    PIN D
+        AntennaGateArea 0.198 ;
+    END D
+    PIN Q
+        AntennaDiffArea 0.5256 ;
+    END Q
+    PIN QN
+        AntennaDiffArea 0.5088 ;
+    END QN
+    PIN SN
+        AntennaGateArea 0.1296 ;
+    END SN
+END TLATSRXL
+MACRO XNOR2X1
+    PIN A
+        AntennaGateArea 0.3456 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5166 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END XNOR2X1
+MACRO XNOR2X2
+    PIN A
+        AntennaGateArea 0.5868 ;
+    END A
+    PIN B
+        AntennaGateArea 1.1412 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.4912 ;
+    END Y
+END XNOR2X2
+MACRO XNOR2X4
+    PIN A
+        AntennaGateArea 1.2312 ;
+    END A
+    PIN B
+        AntennaGateArea 2.2032 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.2977 ;
+    END Y
+END XNOR2X4
+MACRO XNOR2XL
+    PIN A
+        AntennaGateArea 0.3816 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1296 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.5088 ;
+    END Y
+END XNOR2XL
+MACRO XOR2X1
+    PIN A
+        AntennaGateArea 0.3456 ;
+    END A
+    PIN B
+        AntennaGateArea 0.5112 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.72 ;
+    END Y
+END XOR2X1
+MACRO XOR2X2
+    PIN A
+        AntennaGateArea 0.5868 ;
+    END A
+    PIN B
+        AntennaGateArea 1.1412 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.5392 ;
+    END Y
+END XOR2X2
+MACRO XOR2X4
+    PIN A
+        AntennaGateArea 1.2744 ;
+    END A
+    PIN B
+        AntennaGateArea 2.2032 ;
+    END B
+    PIN Y
+        AntennaDiffArea 1.2977 ;
+    END Y
+END XOR2X4
+MACRO XOR2XL
+    PIN A
+        AntennaGateArea 0.3816 ;
+    END A
+    PIN B
+        AntennaGateArea 0.1368 ;
+    END B
+    PIN Y
+        AntennaDiffArea 0.528 ;
+    END Y
+END XOR2XL
+END LIBRARY

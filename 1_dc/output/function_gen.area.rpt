@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : function_gen
+Version: R-2020.09-SP4
+Date   : Mon May 18 00:29:19 2026
+****************************************
+
+Library(s) Used:
+
+    scx_csm_18ic_tt_1p8v_25c (File: /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db)
+
+Number of ports:                         6581
+Number of nets:                         34898
+Number of cells:                        29330
+Number of combinational cells:          23158
+Number of sequential cells:              6029
+Number of macros/black boxes:               0
+Number of buf/inv:                      11971
+Number of references:                      18
+
+Combinational area:             538341.254778
+Buf/Inv area:                   159284.665991
+Noncombinational area:          480385.399704
+Macro/Black Box area:                0.000000
+Net Interconnect area:            6307.000000
+
+Total cell area:               1018726.654482
+Total area:                    1025033.654482
+1

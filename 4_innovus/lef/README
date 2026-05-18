@@ -1,0 +1,67 @@
+==============================================================================
+=                                    se.ini                                  =
+==============================================================================
+When using Silicon Ensemble for place & route, please set the following
+parameters in your "se.ini" file:
+
+  # Silicon Ensemble floorplan variables
+  set v plan.rgrid.M1offset           560 ;
+  set v plan.rgrid.M2offset           660 ;
+  set v plan.rgrid.M3offset           560 ;
+
+NOTE: Silicon Ensemble tends to perform best when forced to route on-grid.
+      Routing off-grid may result in DRC violations and a loss of router
+      efficiency. To force the router to stay on-grid, please set the
+      following parameters in your "se.ini" file:
+
+  set v groute.Allow.OffGrid.PinAccess false ;
+  set v froute.Allow.OffGrid.PinAccess false ;
+  set v froute.Avoid.OffGrid.Blockage  true ;
+  set v froute.Build.OffGrid.SPins     false ;
+
+==============================================================================
+=                      SE Message "ports not on grid"                        =
+==============================================================================
+Some versions of SE will report that nearly all pins of every cell in the
+library are not on grid when reading the LEF. The messages from SE have this
+format:
+
+  #---{Model XOR2XL has 3 ports not on grid at pins Y B A}
+
+This message should be considered a false warning and ignored. Every port of
+every cell has been verified to be on grid. If, after inspecting the ports
+with relation to the grid, the ports appear off-grid, then it's likely that
+the grid offsets have not been defined correctly. (See "se.ini" section
+above to define the grid offsets.)
+
+==============================================================================
+=                   Updating LEF Capacitance Coeffecients                    =
+==============================================================================
+You should update the capacitance coffecients (both area and fringe cap) in
+your LEF file to correlate better with your RC extractor (HyperExtractor in
+this case).  HyperExtract is able to provide updated area and fringe
+capacitance numbers for all metal layers based on design topography on a first
+pass design. This information can be found at end of the logfile as follows:
+
+Overall Statistics on Area (pF/sq.micron) and Fringe Cap (pF/micron) per layer
+Layer 1 metal1  areaCapPerSquareMicron= 4.137083e-05  fringeCapPerMicron= 5.338706e-05
+Layer 2 metal2  areaCapPerSquareMicron= 2.859613e-05  fringeCapPerMicron= 7.224321e-05
+Layer 3 metal3  areaCapPerSquareMicron= 1.470397e-05  fringeCapPerMicron= 7.445484e-05
+Layer 4 metal4  areaCapPerSquareMicron= 8.750671e-06  fringeCapPerMicron= 8.449312e-05
+
+You should update the area cap value in your LEF for metal1 with the new value
+4.137083e-05 and the fringe cap value for metal1 with the new value
+5.338706e-05 and so on for the other layers as well.
+
+==============================================================================
+=                   SE Warning Message when loading antenna LEF              =
+==============================================================================
+In version 5.4, when you load the antenna LEF file (after the library LEF file)
+you will see warnings for every FILL cell and the ANTENNA cell. The messages
+from SE have this format:
+
+  #---{##-I     CLASS CORE SPACER ; <<<< }
+  #---{** EXCHANGEFORMATS-USER-220  WARNING **}
+  #---{Cannot specify this parameter for pre-defined macro FILL8.}
+
+This warning is harmless and can be ignored.

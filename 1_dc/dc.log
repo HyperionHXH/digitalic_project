@@ -1,0 +1,1114 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version R-2020.09-SP4 for linux64 - Mar 02, 2021 
+
+                    Copyright (c) 1988 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /SM03/home/bs2023/bs202364830881/.synopsys_dc_gui/preferences.tcl
+# ################################################################################
+# Design Compiler Reference Methodology Script for Top-Down Flow
+# Script: dc.tcl
+# Version: D-2010.03-SP1 (May 24, 2010)
+# ################################################################################
+set start_time [clock seconds]
+1779035302
+# file exists ... -> if output or work directory exist, return 1;
+# mkdir ... -> create a new directory 
+if {! [file exists output]} {exec mkdir output}
+if {! [file exists work]} {exec mkdir work}
+define_design_lib WORK -path ./work
+1
+# remove output/* 
+sh rm -rf ./output/* 
+# ##################################
+#            Setting up            #
+# ##################################
+# set alib_library_analysis_path /home2/asic_B09/
+# for RTL files
+source -echo -verbose ./tcl/define.tcl
+set DESIGN_NAME "function_gen"
+function_gen
+set rtl_dir "./../0_simulation_pre/rtl"
+./../0_simulation_pre/rtl
+set RTL_SOURCE_FILES " ${rtl_dir}/function_gen.v ${rtl_dir}/calc_core.v ${rtl_dir}/cos_lut.v ${rtl_dir}/calc_div.v ${rtl_dir}/calc_mul.v "
+ ./../0_simulation_pre/rtl/function_gen.v ./../0_simulation_pre/rtl/calc_core.v ./../0_simulation_pre/rtl/cos_lut.v ./../0_simulation_pre/rtl/calc_div.v ./../0_simulation_pre/rtl/calc_mul.v 
+ ./../0_simulation_pre/rtl/function_gen.v ./../0_simulation_pre/rtl/calc_core.v ./../0_simulation_pre/rtl/cos_lut.v ./../0_simulation_pre/rtl/calc_div.v ./../0_simulation_pre/rtl/calc_mul.v 
+# set environment for DC 
+source -echo -verbose ./tcl/set_env.tcl
+# Logical libraries
+set library_dir       "/SM01/teaching/bs/digitalic/gb18_dc_lib"
+/SM01/teaching/bs/digitalic/gb18_dc_lib
+set library_file_name "scx_csm_18ic_tt_1p8v_25c.db"
+scx_csm_18ic_tt_1p8v_25c.db
+set library_name      "scx_csm_18ic_tt_1p8v_25c"
+scx_csm_18ic_tt_1p8v_25c
+set search_path	" .    ${library_dir}    ${search_path} " 
+ .    /SM01/teaching/bs/digitalic/gb18_dc_lib    . /SM01/eda/synopsys/syn/R-2020.09-SP4/libraries/syn /SM01/eda/synopsys/syn/R-2020.09-SP4/dw/syn_ver /SM01/eda/synopsys/syn/R-2020.09-SP4/dw/sim_ver 
+set target_library "${library_file_name}"
+scx_csm_18ic_tt_1p8v_25c.db
+set link_library "    *    ${target_library}
+     
+"
+    *    scx_csm_18ic_tt_1p8v_25c.db
+     
+
+set symbol_library "csm18ic.sdb"
+csm18ic.sdb
+#set symbol_library "slow_1v08c125.sldb"
+suppress_message "APL-027"
+set suppress_errors {PWR-18 OPT-932 OPT-317}
+PWR-18 OPT-932 OPT-317
+set suppress_errors "$suppress_errors PDEFP-30 PSYN-040 PSYN-087 PSYN-088"
+PWR-18 OPT-932 OPT-317 PDEFP-30 PSYN-040 PSYN-087 PSYN-088
+set physopt_fix_multiple_port_nets true
+true
+set pdefin_use_nameprefix false
+false
+set verilogout_no_tri {true}
+true
+set acs_internal_search_path_appendix {}
+set auto_link_options {-all}
+-all
+set verilogout_no_tri {true}
+true
+set dc_shell_status {}
+#set symbol_library {generic.sdb}
+set hdlin_unsigned_integers {true}
+true
+#set hdlin_preserve_sequential {true}
+set sh_new_variable_message {true}
+true
+set verbose_messages {true}
+true
+set compile_seqmap_propagate_constants false
+false
+set compile_delete_unloaded_sequential_cells false
+false
+set compile_preserve_subdesign_interfaces {true}
+true
+#DFT traceing
+set hdlin_enable_rtldrc_info true
+true
+suppress_message "ELAB-311 VER-313 VER-318 ELAB-810 VER-61 UID-348"
+############################################################################
+alias rpt report_timing -sig 6 -cap -tran -net -input_pins
+alias rf  report_timing -sig 6 -cap -tran -net -input_pins -from
+alias rt  report_timing -sig 6 -cap -tran -net -input_pins -to
+source -echo -verbose ./tcl/dont_use_cell.tcl
+echo "SOC_MESSAGE: set dont use library cell "
+SOC_MESSAGE: set dont use library cell 
+# Clock Cells
+set_dont_use  ${library_file_name}:${library_name}/CLK*
+Loading db file '/SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db'
+1
+#remove_attribute [get_lib_cells ${library_file_name}:${library_name}/CLKMX2*] dont_use
+# Delay Cells
+#set_dont_use  ${library_file_name}:${library_name}/DLY*
+# Drive too low -> timing not predictable due to a high sensitivity to routing
+set_dont_use  ${library_file_name}:${library_name}/*XL
+1
+set_dont_use  ${library_file_name}:${library_name}/*X1
+1
+set_dont_use  ${library_file_name}:${library_name}/*X2
+1
+# Drive too high -> electromigration & xtalk issue
+set_dont_use  ${library_file_name}:${library_name}/*X20
+1
+set_dont_use  ${library_file_name}:${library_name}/*X16
+1
+set_dont_use  ${library_file_name}:${library_name}/*X12
+1
+# tri state
+set_dont_use  ${library_file_name}:${library_name}/TBUF*
+1
+# Complex devices which are slower than DW library
+#set_dont_use  ${library_file_name}:${library_name}/ACC*
+#set_dont_use  ${library_file_name}:${library_name}/ACH*
+#set_dont_use  ${library_file_name}:${library_name}/ADD*
+set_dont_use  ${library_file_name}:${library_name}/AFC*
+1
+set_dont_use  ${library_file_name}:${library_name}/AFH*
+1
+#set_dont_use  ${library_file_name}:${library_name}/AHC*
+set_dont_use  ${library_file_name}:${library_name}/AHH*
+1
+set_dont_use  ${library_file_name}:${library_name}/BENC*
+1
+set_dont_use  ${library_file_name}:${library_name}/BMX*
+1
+set_dont_use  ${library_file_name}:${library_name}/CMPR*
+1
+set_dont_use  ${library_file_name}:${library_name}/RF*
+1
+# latch
+set_dont_use  ${library_file_name}:${library_name}/*TLAT* 
+1
+#remove_attribute [get_lib_cells ${library_file_name}:${library_name}/TLATNCA*] dont_use
+# reg with scan
+set_dont_use  ${library_file_name}:${library_name}/SDFF*
+1
+set_dont_use  ${library_file_name}:${library_name}/SEDFF*
+1
+#set_dont_use  ${library_file_name}:${library_name}/SMDFF*
+set_dont_use  ${library_file_name}:${library_name}/JK*
+1
+set_dont_use  ${library_file_name}:${library_name}/SDFFX*
+1
+set_dont_use  ${library_file_name}:${library_name}/SDFFHQX*
+1
+#set_dont_use  ${library_file_name}:${library_name}/SDFFQX*
+set_dont_use  ${library_file_name}:${library_name}/SDFFSX*
+1
+set_dont_use  ${library_file_name}:${library_name}/SDFFSHQX*
+1
+set_dont_use  ${library_file_name}:${library_name}/SEDFFX*
+1
+set_dont_use  ${library_file_name}:${library_name}/SEDFFHQX*
+1
+#set_dont_use  ${library_file_name}:${library_name}/SMDFFHQX*
+# reg without scan
+#set_dont_use  ${library_file_name}:${library_name}/DFF*
+set_dont_use  ${library_file_name}:${library_name}/EDFF*
+1
+#set_dont_use  ${library_file_name}:${library_name}/MDFF*
+# reg with transparent mode
+# reg which is negative-edge triggered
+#set_dont_use  ${library_file_name}:${library_name}/*DFFN*
+# reg with async set/reset
+#set_dont_use  ${library_file_name}:${library_name}/*DFFR*
+#set_dont_use  ${library_file_name}:${library_name}/*DFFS*
+# reg without reset
+# reg without TQ
+# #######################################################################
+#                 Setup for Formality verification
+# #######################################################################
+#SVF should always be written to allow Formality verification for advanced optimizations.
+#Once set_svf is issued, DC will begin recording all relevant operations.
+set_svf  ./output/${DESIGN_NAME}.svf
+1
+# ################################################################################
+# Read in the RTL Design
+# Read in the RTL source files or read in the elaborated design (.ddc).
+# Use the -format option to specify: verilog, sverilog, or vhdl as needed.
+# ################################################################################
+echo "SOC_MESSAGE: Begin read design file "
+SOC_MESSAGE: Begin read design file 
+#read_file -f verilog -netlist ../output/netlist_file.v
+#analyze -format vhdl ${rtl_dir}/system/time_div.vhd
+analyze -format verilog ${RTL_SOURCE_FILES}
+Running PRESTO HDLC
+Compiling source file ./../0_simulation_pre/rtl/function_gen.v
+Compiling source file ./../0_simulation_pre/rtl/calc_core.v
+Compiling source file ./../0_simulation_pre/rtl/cos_lut.v
+Compiling source file ./../0_simulation_pre/rtl/calc_div.v
+Warning:  ./../0_simulation_pre/rtl/cos_lut.v:9: The statements in initial blocks are ignored. (VER-281)
+Compiling source file ./../0_simulation_pre/rtl/calc_mul.v
+Presto compilation completed successfully.
+1
+elaborate ${DESIGN_NAME}
+Loading db file '/SM01/eda/synopsys/syn/R-2020.09-SP4/libraries/syn/gtech.db'
+Loading db file '/SM01/eda/synopsys/syn/R-2020.09-SP4/libraries/syn/standard.sldb'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+
+Inferred memory devices in process
+	in routine function_gen line 17 in file
+		'./../0_simulation_pre/rtl/function_gen.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     d_shift_reg     | Flip-flop |  11   |  Y  | N  | N  | N  | N  | N  | N  |
+|  pending_valid_reg  | Flip-flop |   1   |  N  | N  | N  | N  | N  | N  | N  |
+|        d_reg        | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|    d_pending_reg    | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|     bit_cnt_reg     | Flip-flop |   4   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine function_gen line 50 in file
+		'./../0_simulation_pre/rtl/function_gen.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      B_reg_reg      | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|      C_reg_reg      | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|      D_reg_reg      | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|    B_reg_d1_reg     | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|    A_reg_d1_reg     | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|    D_reg_d1_reg     | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|      A_reg_reg      | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (function_gen)
+Elaborated 1 design.
+Current design is now 'function_gen'.
+Information: Building the design 'cos_lut'. (HDL-193)
+
+Inferred memory devices in process
+	in routine cos_lut line 13 in file
+		'./../0_simulation_pre/rtl/cos_lut.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     cos_val_reg     | Flip-flop |  14   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+======================================================
+| block name/line  | Inputs | Outputs | # sel inputs |
+======================================================
+|    cos_lut/14    |  4096  |    1    |      12      |
+======================================================
+Presto compilation completed successfully. (cos_lut)
+Information: Building the design 'calc_core'. (HDL-193)
+
+Inferred memory devices in process
+	in routine calc_core line 48 in file
+		'./../0_simulation_pre/rtl/calc_core.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      b_d1_reg       | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|      y_out_reg      | Flip-flop |  13   |  Y  | N  | N  | N  | N  | N  | N  |
+|     cos_s2_reg      | Flip-flop |  14   |  Y  | N  | N  | N  | N  | N  | N  |
+|      a_d1_reg       | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|     a_delay_reg     | Flip-flop |  156  |  Y  | N  | N  | N  | N  | N  | N  |
+|      d_d1_reg       | Flip-flop |  12   |  Y  | N  | N  | N  | N  | N  | N  |
+|     d_delay_reg     | Flip-flop |  156  |  Y  | N  | N  | N  | N  | N  | N  |
+|     cos_d1_reg      | Flip-flop |  14   |  Y  | N  | N  | N  | N  | N  | N  |
+|   cos_delay1_reg    | Flip-flop |  182  |  Y  | N  | N  | N  | N  | N  | N  |
+|    ab_mul_s2_reg    | Flip-flop |  24   |  Y  | N  | N  | N  | N  | N  | N  |
+|  ad_sum_delay_reg   | Flip-flop |  195  |  Y  | N  | N  | N  | N  | N  | N  |
+|    sign_pipe_reg    | Flip-flop |  54   |  Y  | N  | N  | N  | N  | N  | N  |
+|    ad_sum_s2_reg    | Flip-flop |  13   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (calc_core)
+Information: Building the design 'calc_mul' instantiated from design 'calc_core' with
+	the parameters "A_WIDTH=12,B_WIDTH=12". (HDL-193)
+
+Inferred memory devices in process
+	in routine calc_mul_A_WIDTH12_B_WIDTH12 line 29 in file
+		'./../0_simulation_pre/rtl/calc_mul.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     a_pipe_reg      | Flip-flop |  144  |  Y  | N  | N  | N  | N  | N  | N  |
+|      valid_reg      | Flip-flop |  13   |  Y  | N  | N  | N  | N  | N  | N  |
+|     partial_reg     | Flip-flop |  168  |  Y  | N  | N  | N  | N  | N  | N  |
+|     lsb_acc_reg     | Flip-flop |  78   |  Y  | N  | N  | N  | N  | N  | N  |
+|     mult_sr_reg     | Flip-flop |  78   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (calc_mul_A_WIDTH12_B_WIDTH12)
+Information: Building the design 'calc_mul' instantiated from design 'calc_core' with
+	the parameters "A_WIDTH=25,B_WIDTH=14". (HDL-193)
+
+Inferred memory devices in process
+	in routine calc_mul_A_WIDTH25_B_WIDTH14 line 29 in file
+		'./../0_simulation_pre/rtl/calc_mul.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     a_pipe_reg      | Flip-flop |  350  |  Y  | N  | N  | N  | N  | N  | N  |
+|      valid_reg      | Flip-flop |  15   |  Y  | N  | N  | N  | N  | N  | N  |
+|     partial_reg     | Flip-flop |  389  |  Y  | N  | N  | N  | N  | N  | N  |
+|     lsb_acc_reg     | Flip-flop |  105  |  Y  | N  | N  | N  | N  | N  | N  |
+|     mult_sr_reg     | Flip-flop |  105  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (calc_mul_A_WIDTH25_B_WIDTH14)
+Information: Building the design 'calc_div' instantiated from design 'calc_core' with
+	the parameters "WIDTH=39". (HDL-193)
+
+Inferred memory devices in process
+	in routine calc_div_WIDTH39 line 25 in file
+		'./../0_simulation_pre/rtl/calc_div.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    val_pipe_reg     | Flip-flop |  40   |  Y  | N  | N  | N  | N  | N  | N  |
+|    quot_acc_reg     | Flip-flop |  780  |  Y  | N  | N  | N  | N  | N  | N  |
+|    rem_pipe_reg     | Flip-flop | 1482  |  Y  | N  | N  | N  | N  | N  | N  |
+|    den_pipe_reg     | Flip-flop |  507  |  Y  | N  | N  | N  | N  | N  | N  |
+|    num_pipe_reg     | Flip-flop |  780  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (calc_div_WIDTH39)
+1
+echo "SOC_MESSAGE: End read design file "
+SOC_MESSAGE: End read design file 
+# Specify the current_design before link
+current_design $DESIGN_NAME
+Current design is 'function_gen'.
+{function_gen}
+# explicitly link the design immediately after reading RTL
+link
+
+  Linking design 'function_gen'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (6 designs)               /SM03/home/bs2023/bs202364830881/env_set/digitalic_project/1_dc/function_gen.db, etc
+  scx_csm_18ic_tt_1p8v_25c (library) /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db
+
+1
+# run check_design after link
+check_design
+ 
+****************************************
+check_design summary:
+Version:     R-2020.09-SP4
+Date:        Mon May 18 00:28:26 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                              69
+    Cells do not drive (LINT-1)                                    68
+    Connected to power or ground (LINT-32)                          1
+
+Nets                                                                1
+    Unloaded nets (LINT-2)                                          1
+--------------------------------------------------------------------------------
+
+Warning: In design 'function_gen', cell 'C303' does not drive any nets. (LINT-1)
+Warning: In design 'calc_core', cell 'B_5' does not drive any nets. (LINT-1)
+Warning: In design 'calc_core', cell 'C1042' does not drive any nets. (LINT-1)
+Warning: In design 'calc_core', cell 'B_8' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C876' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C880' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C884' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C888' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C892' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C896' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C900' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C904' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C908' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C912' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C916' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH12_B_WIDTH12', cell 'C920' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1631' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1635' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1639' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1643' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1647' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1651' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1655' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1659' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1663' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1667' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1671' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1675' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1679' does not drive any nets. (LINT-1)
+Warning: In design 'calc_mul_A_WIDTH25_B_WIDTH14', cell 'C1683' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8499' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8502' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8505' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8508' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8511' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8514' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8517' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8520' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8523' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8526' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8529' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8532' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8535' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8538' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8541' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8544' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8547' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8550' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8553' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8556' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8559' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8562' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8565' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8568' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8571' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8574' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8577' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8580' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8583' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8586' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8589' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8592' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8595' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8598' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8601' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8604' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8607' does not drive any nets. (LINT-1)
+Warning: In design 'calc_div_WIDTH39', cell 'C8610' does not drive any nets. (LINT-1)
+Warning: In design 'function_gen', net 'u_calc_core/mul1_valid' driven by pin 'u_calc_core/u_mul1/valid_out' has no loads. (LINT-2)
+Warning: In design 'calc_core', a pin on submodule 'u_mul2' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'a_in[24]' is connected to logic 0. 
+1
+# Since DC version 2004.06, the current design is auto uniquified during compile
+set uniquify_naming_style "${DESIGN_NAME}_%s_%d"
+function_gen_%s_%d
+uniquify -force
+Information: Uniquified 1 instances of design 'cos_lut'. (OPT-1056)
+Information: Uniquified 1 instances of design 'calc_core'. (OPT-1056)
+Information: Uniquified 1 instances of design 'calc_mul_A_WIDTH12_B_WIDTH12'. (OPT-1056)
+Information: Uniquified 1 instances of design 'calc_mul_A_WIDTH25_B_WIDTH14'. (OPT-1056)
+Information: Uniquified 1 instances of design 'calc_div_WIDTH39'. (OPT-1056)
+1
+link
+
+  Linking design 'function_gen'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (6 designs)               /SM03/home/bs2023/bs202364830881/env_set/digitalic_project/1_dc/function_gen.db, etc
+  scx_csm_18ic_tt_1p8v_25c (library)
+                              /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db
+
+1
+sh rm -rf ./work 
+# ##### write RTL DDC #################################################################################################
+#write -hierarchy -format ddc -output ./output/${DESIGN_NAME}.elab.ddc
+#write -hierarchy -format verilog -output ./output/${DESIGN_NAME}.elab.v
+# ################################################################################
+#                    Apply Logical Design Constraints
+# ################################################################################
+# Remove any existing constraints and attributes
+remove_sdc
+1
+remove_clock -all
+1
+# good practice step to reset design
+reset_design
+1
+echo "SOC_MESSAGE: Begin read design constraint file "
+SOC_MESSAGE: Begin read design constraint file 
+#source ./tcl/define_clock.tcl
+source -echo -verbose ./tcl/top.sdc
+#######################################################################
+#	
+#			Create Clock
+#	
+#######################################################################
+create_clock -name  {clk}    -period 5 -waveform {0 2.5} [get_ports clk]
+1
+########################################################################
+##
+##			Set Clock Latency
+##	
+########################################################################
+set_clock_uncertainty -setup 1   [get_clocks clk]
+1
+set_clock_uncertainty -hold  0.3 [get_clocks clk]
+1
+#set_propagated_clock clk
+#set_load [expr 0.005] [all_outputs]
+########################################################################
+##	
+##			Set Input Delay
+##	
+########################################################################
+set_input_delay  -clock [get_clocks clk]  -max 2.5  [get_ports a]
+1
+set_input_delay  -clock [get_clocks clk]  -max 2.5  [get_ports b]
+1
+set_input_delay  -clock [get_clocks clk]  -max 2.5  [get_ports c]
+1
+set_input_delay  -clock [get_clocks clk]  -max 2.5  [get_ports e]
+1
+######################set_ideal_network#####################################
+#set_ideal_network [get_ports rstb]
+#set_ideal_latency 2 [get_ports rstb]
+#set_ideal_transition 0.3 [get_ports rstb]
+#set_max_fanout 4 [all_inputs]
+#set_max_fanout 4 [current_design]
+#set_max_fanout 4 [get_pins rstb]
+#set_max_fanout 4 [get_ports rstb]
+set_max_fanout 4 [get_ports clk]
+1
+#set_max_capacitance 0.1 [current_design]
+set_fix_hold clk
+1
+#set_min_delay 1 -from [get_pins abc2denominator/a] -to [get_pins abc2denominator/den]
+########################################################################
+##	
+##			Set Output Delay
+##	
+########################################################################
+set_output_delay  -clock [get_clocks clk]  -max 2.5  [get_ports y]
+1
+1
+# --------------------Specify Wire Load Models-------------------------
+# Override automatic selection and select manually
+set auto_wire_load_selection false
+false
+# Use top mode if your design will be 'flat'
+set_wire_load_mode top
+1
+set_wire_load_model -name ForQA -library scx_csm_18ic_tt_1p8v_25c
+1
+echo "SOC_MESSAGE: End read design constraint file "
+SOC_MESSAGE: End read design constraint file 
+# ################################################################################
+# #                      set dont use library cell
+# ################################################################################
+#echo "SOC_MESSAGE: set dont use library cell"
+#source $LIBRARY_DONT_USE_FILE
+# ################################################################################
+#                     Apply The Operating Conditions
+# ################################################################################
+##yqzheng
+##remove_propagated_clock *   
+#set_max_transition 0.2 [current_design]
+#set_max_capacitance 0.2 [current_design]
+#set_max_fanout 12 [current_design]
+#set_critical_range 0.02 [current_design]
+#set_max_area 800000
+set_max_leakage_power 1000000
+Information: Command 'set_max_leakage_power' is obsolete and is being ignored. (INFO-102)
+0
+# set_max_dynamic_power 0.0
+# Prevent feedthroughs in the synthesized netlist. 
+set_fix_multiple_port_nets -feedthroughs -outputs -buffer_constants
+1
+# Prevent assignment statements in the Verilog netlist.
+set_fix_multiple_port_nets -all -buffer_constants [get_designs *]
+1
+set verilogout_no_tri true
+true
+# ###############################################################################
+#	                    set_dont_touch 
+#
+# ###############################################################################
+current_design $DESIGN_NAME
+Current design is 'function_gen'.
+{function_gen}
+# protect IO pad cell
+#yqzheng
+##set_dont_touch {PI PO8  PX3} true
+# Buffering and optimization of HFNs may not be worthwhile because WLMs are especially inaccurate for very large fanouts
+# By defined as ideal networks to disable buffering and optimization of HFNs
+#yqzheng
+##set_ideal_network [all_fanout -flat -clock_tree ]
+# #############################################################
+#      set max number of cpu used during compile
+# ##################### #######################################
+set_host_options -max_cores 1
+1
+# Prevent assignment statements in the Verilog netlist.
+set_fix_multiple_port_nets -all -buffer_constants [get_designs *]
+1
+set verilogout_no_tri true
+true
+# ########################################################################
+#                           Compile Design
+# ########################################################################
+set_prefer -min ${library_file_name}:${library_name}/DLY*
+1
+echo "SOC_MESSAGE: Begin compile design"
+SOC_MESSAGE: Begin compile design
+compile
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | R-2020.09-DWBB_202009.4 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+
+Information: There are 70 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'function_gen_calc_div_WIDTH39_0'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0'
+  Processing 'function_gen_calc_core_0'
+  Processing 'function_gen_cos_lut_0'
+  Processing 'function_gen'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'function_gen_calc_core_0_DW01_cmp2_0'
+  Processing 'function_gen_calc_core_0_DW01_cmp2_1'
+  Processing 'function_gen_calc_core_0_DW01_add_0'
+  Processing 'function_gen_calc_core_0_DW01_sub_0'
+  Processing 'function_gen_calc_core_0_DW01_inc_0_DW01_inc_1'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_0_DW01_cmp2_2'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_0_DW01_sub_1'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_1_DW01_cmp2_3'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_1_DW01_sub_2'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_2_DW01_cmp2_4'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_2_DW01_sub_3'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_3_DW01_cmp2_5'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_3_DW01_sub_4'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_4_DW01_cmp2_6'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_4_DW01_sub_5'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_5_DW01_cmp2_7'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_5_DW01_sub_6'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_6_DW01_cmp2_8'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_6_DW01_sub_7'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_7_DW01_cmp2_9'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_7_DW01_sub_8'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_8_DW01_cmp2_10'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_8_DW01_sub_9'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_9_DW01_cmp2_11'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_9_DW01_sub_10'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_10_DW01_cmp2_12'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_10_DW01_sub_11'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_11_DW01_cmp2_13'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_11_DW01_sub_12'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_12_DW01_cmp2_14'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_12_DW01_sub_13'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_13_DW01_cmp2_15'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_13_DW01_sub_14'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_14_DW01_cmp2_16'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_14_DW01_sub_15'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_15_DW01_cmp2_17'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_15_DW01_sub_16'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_16_DW01_cmp2_18'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_16_DW01_sub_17'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_17_DW01_cmp2_19'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_17_DW01_sub_18'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_18_DW01_cmp2_20'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_18_DW01_sub_19'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_19_DW01_cmp2_21'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_19_DW01_sub_20'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_20_DW01_cmp2_22'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_20_DW01_sub_21'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_21_DW01_cmp2_23'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_21_DW01_sub_22'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_22_DW01_cmp2_24'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_22_DW01_sub_23'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_23_DW01_cmp2_25'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_23_DW01_sub_24'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_24_DW01_cmp2_26'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_24_DW01_sub_25'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_25_DW01_cmp2_27'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_25_DW01_sub_26'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_26_DW01_cmp2_28'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_26_DW01_sub_27'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_27_DW01_cmp2_29'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_27_DW01_sub_28'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_28_DW01_cmp2_30'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_28_DW01_sub_29'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_29_DW01_cmp2_31'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_29_DW01_sub_30'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_30_DW01_cmp2_32'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_30_DW01_sub_31'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_31_DW01_cmp2_33'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_31_DW01_sub_32'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_32_DW01_cmp2_34'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_32_DW01_sub_33'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_33_DW01_cmp2_35'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_33_DW01_sub_34'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_34_DW01_cmp2_36'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_34_DW01_sub_35'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_35_DW01_cmp2_37'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_35_DW01_sub_36'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_36_DW01_cmp2_38'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_36_DW01_sub_37'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_37_DW01_cmp2_39'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_sub_37_DW01_sub_38'
+  Processing 'function_gen_calc_div_WIDTH39_0_DW01_cmp2_38_DW01_cmp2_40'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_0_DW01_add_1'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_1_DW01_add_2'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_2_DW01_add_3'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_3_DW01_add_4'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_4_DW01_add_5'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_5_DW01_add_6'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_6_DW01_add_7'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_7_DW01_add_8'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_8_DW01_add_9'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_9_DW01_add_10'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_10_DW01_add_11'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_11_DW01_add_12'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_12_DW01_add_13'
+  Processing 'function_gen_calc_mul_A_WIDTH25_B_WIDTH14_0_DW01_add_13_DW01_add_14'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_0_DW01_add_15'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_1_DW01_add_16'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_2_DW01_add_17'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_3_DW01_add_18'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_4_DW01_add_19'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_5_DW01_add_20'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_6_DW01_add_21'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_7_DW01_add_22'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_8_DW01_add_23'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_9_DW01_add_24'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_10_DW01_add_25'
+  Processing 'function_gen_calc_mul_A_WIDTH12_B_WIDTH12_0_DW01_add_11_DW01_add_26'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:32  981075.1      0.00      -0.0       0.0                                0.00  
+    0:00:32  981075.1      0.00      -0.0       0.0                                0.00  
+    0:00:32  981075.1      0.00      -0.0       0.0                                0.00  
+    0:00:32  981075.1      0.00      -0.0       0.0                                0.00  
+    0:00:32  981075.1      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:33  964486.4      0.00      -0.0       0.0                                0.00  
+    0:00:34  964300.1      0.00      -0.0       0.0                                0.00  
+
+
+  Beginning Design Rule Fixing  (min_path)
+  ----------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:34  964300.1      0.00       0.0       0.0                             -287.13  
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                                  
+   ELAPSED            WORST NEG   SETUP    DESIGN                              MIN DELAY 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT             COST    
+  --------- --------- --------- --------- --------- ------------------------- -----------
+    0:00:34  964300.1      0.00       0.0       0.0                             -287.13  
+    0:00:34  964300.1      0.00       0.0       0.0                             -287.13  
+    0:00:36  946909.7      0.00       0.0       0.0                             -287.01  
+    0:00:36  932320.1      0.00       0.0       0.0                             -287.01  
+    0:00:36  932200.3      0.00       0.0       0.0                             -287.01  
+    0:00:37  932173.7      0.00       0.0       0.0                             -287.01  
+    0:00:37  932147.1      0.00       0.0       0.0                             -287.01  
+    0:00:37  932120.5      0.00       0.0       0.0                             -287.01  
+    0:00:37  932093.9      0.00       0.0       0.0                             -287.01  
+    0:00:37  932067.3      0.00       0.0       0.0                             -287.01  
+    0:00:37  932040.7      0.00       0.0       0.0                             -287.01  
+    0:00:38  932014.1      0.00       0.0       0.0                             -287.01  
+    0:00:38  931987.4      0.00       0.0       0.0                             -287.01  
+    0:00:38  931974.1      0.00       0.0       0.0                             -287.01  
+    0:00:38  931960.8      0.00       0.0       0.0                             -287.01  
+    0:00:38  931947.5      0.00       0.0       0.0                             -287.01  
+    0:00:38  931934.2      0.00       0.0       0.0                             -287.01  
+    0:00:39  931907.6      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  931894.3      0.00       0.0       0.0                             -287.01  
+    0:00:39  932878.9      0.00       0.0       0.0 D_reg_d1_reg[3]/D           -283.78  
+    0:00:39  933863.5      0.00       0.0       0.0 u_calc_core/a_delay_reg[0][8]/D   -280.15  
+    0:00:39  934768.3      0.00       0.0       0.0 u_calc_core/a_delay_reg[3][10]/D   -276.64  
+    0:00:39  935673.1      0.00       0.0       0.0 u_calc_core/a_delay_reg[5][0]/D   -273.75  
+    0:00:39  936577.9      0.00       0.0       0.0 u_calc_core/a_delay_reg[8][2]/D   -270.87  
+    0:00:40  937482.7      0.00       0.0       0.0 u_calc_core/a_delay_reg[11][4]/D   -267.98  
+    0:00:40  938387.4      0.00       0.0       0.0 u_calc_core/d_delay_reg[0][6]/D   -265.09  
+    0:00:40  939292.2      0.00       0.0       0.0 u_calc_core/d_delay_reg[3][8]/D   -262.20  
+    0:00:40  940197.0      0.00       0.0       0.0 u_calc_core/d_delay_reg[6][10]/D   -259.32  
+    0:00:40  941101.8      0.00       0.0       0.0 u_calc_core/d_delay_reg[8][0]/D   -256.43  
+    0:00:40  942006.6      0.00       0.0       0.0 u_calc_core/d_delay_reg[11][2]/D   -253.54  
+    0:00:40  942991.2      0.00       0.0       0.0 u_calc_core/cos_delay1_reg[1][12]/D   -250.20  
+    0:00:40  943896.0      0.00       0.0       0.0 u_calc_core/cos_delay1_reg[3][6]/D   -247.31  
+    0:00:40  944800.7      0.00       0.0       0.0 u_calc_core/cos_delay1_reg[5][0]/D   -244.42  
+    0:00:40  945705.5      0.00       0.0       0.0 u_calc_core/cos_delay1_reg[8][8]/D   -241.53  
+    0:00:40  946610.3      0.00       0.0       0.0 u_calc_core/cos_delay1_reg[10][2]/D   -238.65  
+    0:00:40  947515.1      0.00       0.0       0.0 u_calc_core/cos_s2_reg[5]/D   -235.76  
+    0:00:41  948486.4      0.00       0.0       0.0 u_calc_core/sign_pipe_reg[9]/D   -232.47  
+    0:00:41  949391.2      0.00       0.0       0.0 u_calc_core/sign_pipe_reg[43]/D   -229.58  
+    0:00:41  950296.0      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[8][11]/D   -226.69  
+    0:00:41  951200.7      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[12][9]/D   -223.81  
+    0:00:41  952105.5      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[1][6]/D   -220.92  
+    0:00:41  953010.3      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[5][4]/D   -218.03  
+    0:00:41  953915.1      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[9][2]/D   -215.14  
+    0:00:41  954819.9      0.00       0.0       0.0 u_calc_core/ad_sum_delay_reg[13][0]/D   -212.26  
+    0:00:41  956469.8      0.00       0.0       0.0 u_calc_core/u_mul1/a_pipe_reg[11][10]/D   -203.09  
+    0:00:42  957441.1      0.00       0.0       0.0 u_calc_core/u_mul1/lsb_acc_reg[9][3]/D   -199.66  
+    0:00:42  958345.8      0.00       0.0       0.0 u_calc_core/u_mul1/lsb_acc_reg[4][10]/D   -196.75  
+    0:00:42  959250.6      0.00       0.0       0.0 u_calc_core/u_mul1/lsb_acc_reg[7][9]/D   -193.83  
+    0:00:42  960168.7      0.00       0.0       0.0 u_calc_core/u_mul1/lsb_acc_reg[10][9]/D   -190.86  
+    0:00:42  961086.8      0.00       0.0       0.0 u_calc_core/u_mul2/a_pipe_reg[0][6]/D   -187.88  
+    0:00:42  962616.9      0.00       0.0       0.0 u_calc_core/u_mul2/a_pipe_reg[5][22]/D   -181.96  
+    0:00:42  964280.1      0.00       0.0       0.0 u_calc_core/u_mul2/a_pipe_reg[10][22]/D   -175.38  
+    0:00:42  965783.7      0.00       0.0       0.0 u_calc_core/u_mul2/valid_reg[8]/D   -169.61  
+    0:00:42  966688.5      0.00       0.0       0.0 u_calc_core/u_mul2/lsb_acc_reg[5][10]/D   -166.69  
+    0:00:42  967593.2      0.00       0.0       0.0 u_calc_core/u_mul2/mult_sr_reg[3][8]/D   -163.75  
+    0:00:43  968498.0      0.00       0.0       0.0 u_calc_core/u_mul2/lsb_acc_reg[12][6]/D   -160.84  
+    0:00:43  969402.8      0.00       0.0       0.0 u_calc_core/u_mul2/mult_sr_reg[7][6]/D   -157.92  
+    0:00:43  970307.6      0.00       0.0       0.0 u_calc_core/u_mul2/mult_sr_reg[10][1]/D   -155.03  
+    0:00:43  971225.7      0.00       0.0       0.0 u_calc_core/u_div/val_pipe_reg[22]/D   -152.05  
+    0:00:43  972197.0      0.00       0.0       0.0 u_calc_core/u_div/den_pipe_reg[1][0]/D   -148.96  
+    0:00:43  973860.2      0.00       0.0       0.0 u_calc_core/u_div/den_pipe_reg[11][5]/D   -143.64  
+    0:00:43  975523.4      0.00       0.0       0.0 u_calc_core/u_div/den_pipe_reg[21][10]/D   -138.30  
+    0:00:44  977186.6      0.00       0.0       0.0 u_calc_core/u_div/den_pipe_reg[30][2]/D   -132.98  
+    0:00:44  978743.3      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[6][5]/D   -127.96  
+    0:00:44  979648.1      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[0][36]/D   -125.05  
+    0:00:44  980685.9      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[16][14]/D   -121.36  
+    0:00:44  981577.4      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[1][28]/D   -118.55  
+    0:00:44  982482.2      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[9][6]/D   -115.67  
+    0:00:44  983387.0      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[2][34]/D   -112.78  
+    0:00:44  984291.8      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[5][1]/D   -109.89  
+    0:00:44  985196.5      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[39][35]/D   -107.00  
+    0:00:44  986101.3      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[3][4]/D   -104.12  
+    0:00:45  987006.1      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[37][32]/D   -101.23  
+    0:00:45  987910.9      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[4][6]/D    -98.34  
+    0:00:45  988815.7      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[37][31]/D    -95.45  
+    0:00:45  989720.4      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[5][6]/D    -92.57  
+    0:00:45  990625.2      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[39][32]/D    -89.68  
+    0:00:45  991530.0      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[9][1]/D    -86.79  
+    0:00:45  992434.8      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[7][34]/D    -83.91  
+    0:00:45  993339.6      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[15][6]/D    -81.02  
+    0:00:45  994244.4      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[8][28]/D    -78.13  
+    0:00:45  995149.1      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[23][13]/D    -75.24  
+    0:00:45  996053.9      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[9][20]/D    -72.36  
+    0:00:45  996958.7      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[33][22]/D    -69.47  
+    0:00:46  997863.5      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[10][10]/D    -66.58  
+    0:00:46  998768.3      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[11][32]/D    -63.69  
+    0:00:46  999673.0      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[25][12]/D    -60.81  
+    0:00:46 1000577.8      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[12][18]/D    -57.92  
+    0:00:46 1001482.6      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[13][36]/D    -55.03  
+    0:00:46 1002387.4      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[25][10]/D    -52.14  
+    0:00:46 1003292.2      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[14][18]/D    -49.26  
+    0:00:46 1004196.9      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[15][32]/D    -46.37  
+    0:00:46 1005101.7      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[33][16]/D    -43.48  
+    0:00:46 1006006.5      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[23][5]/D    -40.59  
+    0:00:46 1006911.3      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[17][20]/D    -37.71  
+    0:00:47 1007816.1      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[18][28]/D    -34.82  
+    0:00:47 1008720.8      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[19][34]/D    -31.93  
+    0:00:47 1009625.6      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[39][18]/D    -29.04  
+    0:00:47 1010530.4      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[37][15]/D    -26.16  
+    0:00:47 1011435.2      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[37][14]/D    -23.27  
+    0:00:47 1012340.0      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[39][15]/D    -20.38  
+    0:00:47 1013244.7      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[24][34]/D    -17.49  
+    0:00:47 1014149.5      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[25][28]/D    -14.61  
+    0:00:47 1015054.3      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[33][5]/D    -11.72  
+    0:00:47 1015959.1      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[28][32]/D     -8.83  
+    0:00:47 1016863.9      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[30][36]/D     -5.94  
+    0:00:48 1017768.7      0.00       0.0       0.0 u_calc_core/u_div/num_pipe_reg[32][32]/D     -3.06  
+    0:00:48 1018673.4      0.00       0.0       0.0 u_calc_core/u_div/quot_acc_reg[39][1]/D     -0.17  
+    0:00:48 1018726.7      0.00       0.0       0.0                                0.00  
+Loading db file '/SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'function_gen' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_calc_core/u_div/clk': 6029 load(s), 1 driver(s)
+1
+#compile_ultra -no_autoungroup -no_boundary_optimization -no_seq_output_inversion
+echo "SOC_MESSAGE: End compile design"
+SOC_MESSAGE: End compile design
+# ################################################################################
+#                     Save Design after First Compile
+# ################################################################################
+#current_design $DESIGN_NAME
+#change_name -rule verilog -hier
+#echo "SOC_MESSAGE: Begin write design before post compile"
+#write -format ddc -hierarchy -output ./output/${DESIGN_NAME}.before_post_compile.ddc
+#write -format verilog -hierarchy -output ./output/${DESIGN_NAME}.before_post_compile.v
+#report_qor > ./output/${DESIGN_NAME}.before_post_compile.qor.rpt
+#report_timing -sig 4 -cap -transition_time -nets -attributes -nosplit > ./output/${DESIGN_NAME}.before_post_compile.timing.rpt
+#report_constraint -all_violators -significant_digits 4 -nosplit  > ./output/${DESIGN_NAME}.before_post_compile.con
+#report_constraint -all_violators -significant_digits 4 -nosplit -verbose >> ./output/${DESIGN_NAME}.before_post_compile.con
+#echo "SOC_MESSAGE: End write design before post compile"
+# Prevent assignment statements in the Verilog netlist.
+set_fix_multiple_port_nets -all -buffer_constants [get_designs *]
+1
+set verilogout_no_tri true
+true
+# ##############################################################################
+# ## post compile optimization
+# ## Reload constraint files if neccessary
+# ##############################################################################
+#echo "SOC_MESSAGE: Begin read post compile file"
+#compile_ultra -incremental  -no_autoungroup -scan -no_boundary_optimization 
+#echo "SOC_MESSAGE: End read post compile file"
+#current_design $DESIGN_NAME
+#change_name -rule verilog -hier
+#echo "SOC_MESSAGE: Begin write design before DFT"
+#compile -scan
+#
+#write -format ddc -hierarchy -output ./output/${DESIGN_NAME}.compile_ultra.ddc_1
+#write -format verilog -hierarchy -output ./output/${DESIGN_NAME}.compile_ultra.v
+#report_qor > ./output/${DESIGN_NAME}.compile_ultra.qor.rpt_1
+#report_timing -sig 4 -cap -transition_time -nets -attributes -nosplit > ./output/${DESIGN_NAME}.compile_ultra.timing.rpt_1
+#echo "SOC_MESSAGE: End write design before DFT"
+# ################################################################################
+# DFT Compiler Optimization Section
+# ################################################################################
+#source -echo -verbose ./tcl/dft.tcl
+#set_fix_hold clk
+# compile -incremental -no_autoungroup -no_boundary_optimization -no_seq_output_inversion
+#compile -incremental
+#reoptimize_design -in_place
+#compile_ultra -incremental  -no_autoungroup  -no_boundary_optimization 
+current_design $DESIGN_NAME
+Current design is 'function_gen'.
+{function_gen}
+change_name -rule verilog -hier
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+1
+#write -format ddc -hierarchy -output ./output/${DESIGN_NAME}.compile.ddc_dft
+#report_qor > ./output/${DESIGN_NAME}.compile.qor.rpt_dft
+#report_timing -sig 4 -cap -transition_time -nets -attributes -nosplit > ./output/${DESIGN_NAME}.compile.timing.rpt_dft
+# ################################################################################
+#                        Write out Design
+# ################################################################################
+# Write and close SVF file and make it available for immediate use
+set_svf -off
+1
+write -format ddc -hierarchy -output ./output/${DESIGN_NAME}.ddc
+Writing ddc file './output/function_gen.ddc'.
+1
+write -f verilog -hierarchy -output ./output/${DESIGN_NAME}.v
+Writing verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/1_dc/output/function_gen.v'.
+1
+#write_scan_def  -output     ./output/${DESIGN_NAME}.scandef
+# ################################################################################
+#                         Write out Design Data
+# ################################################################################
+write_sdc -nosplit ./output/${DESIGN_NAME}.sdc
+1
+write_sdf ./output/${DESIGN_NAME}.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/1_dc/output/function_gen.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+Warning: Design 'function_gen' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+1
+# ################################################################################
+# Generate Final Reports
+# ################################################################################
+report_qor > ./output/${DESIGN_NAME}.qor.rpt
+report_threshold_voltage_group >> ./output/${DESIGN_NAME}.qor.rpt
+report_timing -delay_type min -sig 4 -cap -transition_time -nets -attributes -nosplit > ./output/${DESIGN_NAME}.timing.rpt
+report_timing -sig 4 -cap -transition_time -nets -attributes -nosplit > ./output/${DESIGN_NAME}.timing.rpt
+report_constraint -all_violators -significant_digits 4 -nosplit  > ./output/${DESIGN_NAME}.con
+report_constraint -all_violators -significant_digits 4 -nosplit -verbose >> ./output/${DESIGN_NAME}.con
+report_area -nosplit > ./output/${DESIGN_NAME}.area.rpt
+report_power -nosplit > ./output/${DESIGN_NAME}.power.rpt
+set end_time  [clock seconds]
+1779035361
+set use_min [format "%3.1f" [expr [expr $end_time- $start_time]/60.0]]
+1.0
+set use_hr [format "%3.2f" [expr [expr $end_time- $start_time]/3600.0]]
+0.02
+echo "run time: [expr $end_time-$start_time] seconds = $use_min mins =  $use_hr hrs"
+run time: 59 seconds = 1.0 mins =  0.02 hrs
+dc_shell> gui_strt[K[Kart
+dc_shell> Current design is 'function_gen'.
+dc_shell> Information: Defining new variable 'histNum'. (CMD-041)
+Information: Defining new variable 'tixLabelWidget'. (CMD-041)
+Information: Defining new variable 'bill_of_health_clct_same_clocks'. (CMD-041)
+Information: Defining new variable 'tk_strictMotif'. (CMD-041)
+Information: Defining new variable 'tixCheckList'. (CMD-041)
+Information: Defining new variable 'tix_release'. (CMD-041)
+Information: Defining new variable 'tix_priv'. (CMD-041)
+Information: Defining new variable 'tixDirSelectBox'. (CMD-041)
+Information: Defining new variable 'tixDrop'. (CMD-041)
+Information: Defining new variable 'tixPanedWindow'. (CMD-041)
+Information: Defining new variable 'tixDragDropContext'. (CMD-041)
+Information: Defining new variable 'tixStatusBar'. (CMD-041)
+Information: Defining new variable 'bill_of_health_clct'. (CMD-041)
+Information: Defining new variable 'tixPrimitive'. (CMD-041)
+Information: Defining new variable 'tixShell'. (CMD-041)
+Information: Defining new variable 'tixSelect'. (CMD-041)
+Information: Defining new variable 'tixComboBox'. (CMD-041)
+Information: Defining new variable 'tixBalloon'. (CMD-041)
+Information: Defining new variable 'tixStdDialogShell'. (CMD-041)
+Information: Defining new variable 'tixOptionMenu'. (CMD-041)
+Information: Defining new variable 'tixFileSelectDialog'. (CMD-041)
+Information: Defining new variable 'tix_version'. (CMD-041)
+Information: Defining new variable 'tixMeter'. (CMD-041)
+Information: Defining new variable 'tixScrolledHList'. (CMD-041)
+Information: Defining new variable 'tixListNoteBook'. (CMD-041)
+Information: Defining new variable 'new'. (CMD-041)
+Information: Defining new variable 'tixDirSelectDialog'. (CMD-041)
+Information: Defining new variable 'tkPriv'. (CMD-041)
+Information: Defining new variable 'bill_of_health_clct_multicycle'. (CMD-041)
+Information: Defining new variable 'old'. (CMD-041)
+Information: Defining new variable 'tk_version'. (CMD-041)
+Information: Defining new variable 'tixDirTree'. (CMD-041)
+Information: Defining new variable 'tixExFileSelectBox'. (CMD-041)
+Information: Defining new variable 'tixFileComboBox'. (CMD-041)
+Information: Defining new variable 'tixResizeHandle'. (CMD-041)
+Information: Defining new variable 'tixControl'. (CMD-041)
+Information: Defining new variable 'tixLabelFrame'. (CMD-041)
+Information: Defining new variable 'tixPrimOpt'. (CMD-041)
+Information: Defining new variable 'tix'. (CMD-041)
+Information: Defining new variable 'tixSimpleDialog'. (CMD-041)
+Information: Defining new variable 'tix_library'. (CMD-041)
+Information: Defining new variable 'tixScrolledTList'. (CMD-041)
+Information: Defining new variable 'tixFileEntry'. (CMD-041)
+Information: Defining new variable 'tixScrolledGrid'. (CMD-041)
+Information: Defining new variable 'tixLabelEntry'. (CMD-041)
+Information: Defining new variable 'tix_patchLevel'. (CMD-041)
+Information: Defining new variable 'tixScrolledWindow'. (CMD-041)
+Information: Defining new variable 'tixStdButtonBox'. (CMD-041)
+Information: Defining new variable 'tixDetailList'. (CMD-041)
+Information: Defining new variable 'tixVTree'. (CMD-041)
+Information: Defining new variable 'tixScrolledText'. (CMD-041)
+Information: Defining new variable 'tixOption'. (CMD-041)
+Information: Defining new variable 'tixStackWindow'. (CMD-041)
+Information: Defining new variable 'tk_library'. (CMD-041)
+Information: Defining new variable 'tixNoteBook'. (CMD-041)
+Information: Defining new variable 'selectedButton'. (CMD-041)
+Information: Defining new variable 'tixMultiView'. (CMD-041)
+Information: Defining new variable 'argc'. (CMD-041)
+Information: Defining new variable 'tixScrolledListBox'. (CMD-041)
+Information: Defining new variable 'tixPopupMenu'. (CMD-041)
+Information: Defining new variable 'bill_of_health_clct_cross_clocks'. (CMD-041)
+Information: Defining new variable 'tixDialogShell'. (CMD-041)
+Information: Defining new variable 'tixFloatEntry'. (CMD-041)
+Information: Defining new variable 'tk_patchLevel'. (CMD-041)
+Information: Defining new variable 'bill_of_health_clct_infeasible'. (CMD-041)
+Information: Defining new variable 'tixExFileSelectDialog'. (CMD-041)
+Information: Defining new variable 'tixButtonBox'. (CMD-041)
+Information: Defining new variable 'tixVResize'. (CMD-041)
+Information: Defining new variable 'tixAppContext'. (CMD-041)
+Information: Defining new variable 'tixDirList'. (CMD-041)
+Information: Defining new variable 'tixCObjView'. (CMD-041)
+Information: Defining new variable 'tixScrolledWidget'. (CMD-041)
+Information: Defining new variable 'tixFileSelectBox'. (CMD-041)
+Information: Defining new variable 'tixTree'. (CMD-041)
+Information: Defining new variable 'tixIconView'. (CMD-041)
+Information: Defining new variable 'checkbutton'. (CMD-041)
+Information: Defining new variable 'tixVStack'. (CMD-041)
+4.1
+Current design is 'function_gen'.
+dc_shell> 

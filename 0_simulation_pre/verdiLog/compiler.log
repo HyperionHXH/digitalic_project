@@ -1,0 +1,15 @@
+*design* DebussyLib (btIdent Verdi_P-2019.06-SP1)
+Command arguments:
+    +define+verilog
+    -sv
+    -f filelist.f
+        ./rtl/function_gen.v
+        ./tb/tb_function_gen.v
+        ./rtl/calc_core.v
+        ./rtl/cos_lut.v
+        ./rtl/cos_lut.mem
+
+Highest level modules:
+tb_function_gen
+
+Total	0 error(s),   0 warning(s)

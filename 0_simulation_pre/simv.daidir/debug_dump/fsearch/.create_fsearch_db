@@ -1,0 +1,9 @@
+#!/bin/sh -h 
+PYTHONHOME=/SM01/eda/synopsys/vcs/P-2019.06-SP1/etc/search/pyh
+export PYTHONHOME
+PYTHONPATH=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/pylib27
+export PYTHONPATH
+LD_LIBRARY_PATH=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib:/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/pylib27
+export LD_LIBRARY_PATH
+/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/bin/vcsfind_create_index.exe  -z  "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/simv.daidir/debug_dump/fsearch/./idents_tapi.xml.gz" -o "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/simv.daidir/debug_dump/fsearch/fsearch.db_tmp"
+\mv "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/simv.daidir/debug_dump/fsearch/fsearch.db_tmp" "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/simv.daidir/debug_dump/fsearch/fsearch.db"

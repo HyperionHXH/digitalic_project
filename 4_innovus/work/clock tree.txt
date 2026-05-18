@@ -1,0 +1,23 @@
+create_route_type -name leaf_rule -top_preferred_layer METAL4 \
+-bottom_preferred_layer METAL3
+create_route_type -name trunk_rule -top_preferred_layer METAL4 \
+-bottom_preferred_layer METAL3 -shield_net VSS!
+create_route_type -name top_rule -top_preferred_layer METAL4 \
+-bottom_preferred_layer METAL3 -shield_net VSS!
+set_ccopt_property -net_type leaf route_type leaf_rule
+set_ccopt_property -net_type trunk route_type trunk_rule
+set_ccopt_property -net_type top route_type top_rule
+
+setAnalysisMode -cppr none -clockGatingCheck true -timeBorrowing true \
+-useOutputPinCap true -sequentialConstProp false -timingSelfLoopsNoSkew false \
+-enableMultipleDriveNet true -clkSrcPath true -warn true -usefulSkew true \
+-analysisType onChipVariation -log true
+set_ccopt_property buffer_cells {CLKBUFX1 CLKBUFX2 CLKBUFX3 CLKBUFX4}
+set_ccopt_property inverter_cells {CLKINVX1 CLKINVX2 CLKINVX3 CLKINVX4}
+set_ccopt_property use_inverters true
+set_ccopt_property target_max_trans 250ps
+set_ccopt_property target_skew 50ps
+create_ccopt_clock_tree_spec -file ccopt.spec
+ccopt_design -CTS
+report_ccopt_clock_trees -file clock_trees.rpt
+report_ccopt_skew_groups -file skew_groups.rpt

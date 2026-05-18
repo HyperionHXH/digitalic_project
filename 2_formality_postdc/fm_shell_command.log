@@ -1,0 +1,119 @@
+#@ # 
+#@ # Running fm_shell Version R-2020.09-SP4 for linux64 -- Feb 25, 2021
+#@ # Date:   Mon May 18 10:27:52 2026
+#@ # Run by: bs202364830881@SMW4
+#@ 
+
+source /SM01/eda/synopsys/fm/R-2020.09-SP4/admin/setup/.synopsys_fm.setup
+#@ # -- Starting source /SM01/eda/synopsys/fm/R-2020.09-SP4/admin/setup/.synopsys_fm.setup
+
+#@ #
+#@ # .synopsys_fm.setup: Initialization File for Formality
+#@ #
+#@ 
+#@ 
+#@ #
+#@ # Enable stack trace output on fatal.  Not available for all architectures.
+#@ #
+#@ if { $sh_arch == "sparc" || $sh_arch == "sparcOS5" ||      $sh_arch == "hp700" || $sh_arch == "hpux10" } {
+#@   set_unix_variable SYNOPSYS_TRACE ""
+#@ }
+#@ 
+#@ #
+#@ # Variable settings
+#@ #
+#@ set sh_new_variable_message true
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you uncomment the following command
+#@ # in order to set sh_command_abbrev_mode to the value "Command-Line-Only".
+#@ # Command abbreviation is intended as an interactive convenience.  Using
+#@ # abbreviations in scripts can cause commands to fail in subsequent releases.
+#@ # 
+#@ #set sh_command_abbrev_mode "Command-Line-Only"
+#@ 
+#@ #
+#@ # Some useful aliases
+#@ #
+#@ alias list_commands		help
+#@ 
+#@ #
+#@ # The alias of q to quit is commented out.  Remove the comment 
+#@ # character if you want this alias.  Some users find that having 
+#@ # this particular alias causes problems when mixed with page-mode
+#@ # for reports - an accidental repeated 'q' not only cancels the
+#@ # output but exits the tool.
+#@ #
+#@ #alias q quit
+#@ # -- End source /SM01/eda/synopsys/fm/R-2020.09-SP4/admin/setup/.synopsys_fm.setup
+
+source -echo -verbose ./tcl/fm.tcl
+#@ # -- Starting source ./tcl/fm.tcl
+
+#@ source -echo -verbose ./tcl/dc_setup.tcl
+#@ # -- Starting source ./tcl/dc_setup.tcl
+
+#@ set DESIGN_NAME                     "function_gen"
+#@ set REPORTS_DIR                     "reports"
+#@ file mkdir ${REPORTS_DIR}
+#@ set RESULTS_DIR                     "../1_dc/output"
+#@ set DCRM_SVF_OUTPUT_FILE            "function_gen.svf"
+#@ set DCRM_FINAL_VERILOG_OUTPUT_FILE  "function_gen.v"
+#@ 
+#@ 
+#@ set FMRM_UNMATCHED_POINTS_REPORT    "unmatched_points"
+#@ set FMRM_FAILING_SESSION_NAME       "failing_session"
+#@ set FMRM_FAILING_POINTS_REPORT      "failing_points"
+#@ set FMRM_ABORTED_POINTS_REPORT      "aborted_points"
+#@ set FMRM_ANALYZE_POINTS_REPORT      "analyze_points"
+#@ 
+#@ # specify library
+#@ set library_dir        "/SM01/teaching/bs/digitalic/gb18_dc_lib"
+#@ 
+#@ # specify timing library
+#@ set ADDITIONAL_LINK_LIB_FILES "    ${library_dir}/scx_csm_18ic_tt_1p8v_25c.db "
+#@ 
+#@ # specify RTL directory
+#@ set rtl_dir "../0_simulation_pre/rtl"
+#@ 
+#@ # specify RTL
+#@ set RTL_SOURCE_FILES " ${rtl_dir}/function_gen.v ${rtl_dir}/calc_core.v ${rtl_dir}/cos_lut.v ${rtl_dir}/calc_div.v ${rtl_dir}/calc_mul.v "
+#@ # -- End source ./tcl/dc_setup.tcl
+
+#@ 
+#@ # setup for handing undriven signals in the design
+#@ set verification_set_undriven_signals x 
+#@ 
+#@ # to treat simulation and synthesis mismatch messages as warning
+#@ set_app_var hdlin_error_on_mismatch_message false
+#@ 
+#@ #read in the SVF file
+#@ #set_svf ${RESULTS_DIR}/${DCRM_SVF_OUTPUT_FILE}
+#@ 
+#@ # read in the SVF file
+#@ read_db -technology_library ${ADDITIONAL_LINK_LIB_FILES}
+#@ 
+#@ # read in the Ref design
+#@ read_verilog -r ${RTL_SOURCE_FILES} -work_library WORK
+#@ set_top r:/WORK/${DESIGN_NAME}
+#@ 
+#@ # read in the Impl design
+#@ read_verilog -i ${RESULTS_DIR}/${DCRM_FINAL_VERILOG_OUTPUT_FILE}
+#@ set_top i:/WORK/${DESIGN_NAME}
+#@ 
+#@ # match compare points and report unmatched points
+#@ match
+#@ report_unmatched_points > ./reports/unmatch_points.rpt
+#@ report_matched_points > fm_match.rpt
+#@ 
+#@ # Verify and report
+#@ if { ![verify] }  {  
+#@   save_session -replace ${REPORTS_DIR}/${FMRM_FAILING_SESSION_NAME}
+#@   report_failing_points > ${REPORTS_DIR}/${FMRM_FAILING_POINTS_REPORT}
+#@   report_aborted > ${REPORTS_DIR}/${FMRM_ABORTED_POINTS_REPORT}
+#@   analyze_points -all > ${REPORTS_DIR}/${FMRM_ANALYZE_POINTS_REPORT}
+#@ }
+#@ 
+#@ 
+#@ # -- End source ./tcl/fm.tcl
+

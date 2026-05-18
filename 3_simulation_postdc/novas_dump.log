@@ -1,0 +1,381 @@
+#######################################################################################
+# log primitive debug message of FSDB dumping                                         #
+# This is for R&D to analyze when there are issues happening when FSDB dump           #
+#######################################################################################
+ANF: vcsd_get_serial_mode_status('simv: undefined symbol: vcsd_get_serial_mode_status')
+ANF: vcsd_enable_sva_success_callback('simv: undefined symbol: vcsd_enable_sva_success_callback')
+ANF: vcsd_disable_sva_success_callback('simv: undefined symbol: vcsd_disable_sva_success_callback')
+ANF: vcsd_get_power_scope_name('simv: undefined symbol: vcsd_get_power_scope_name')
+ANF: vcsd_begin_no_value_var_info('simv: undefined symbol: vcsd_begin_no_value_var_info')
+ANF: vcsd_end_no_value_var_info('simv: undefined symbol: vcsd_end_no_value_var_info')
+ANF: vcsd_remove_xprop_merge_mode_callback('simv: undefined symbol: vcsd_remove_xprop_merge_mode_callback')
+ANF: vhpi_get_cb_info('simv: undefined symbol: vhpi_get_cb_info')
+ANF: vhpi_free_handle('simv: undefined symbol: vhpi_free_handle')
+ANF: vhpi_fetch_vcsd_handle('simv: undefined symbol: vhpi_fetch_vcsd_handle')
+ANF: vhpi_fetch_vpi_handle('simv: undefined symbol: vhpi_fetch_vpi_handle')
+ANF: vhpi_has_verilog_parent('simv: undefined symbol: vhpi_has_verilog_parent')
+ANF: vhpi_is_verilog_scope('simv: undefined symbol: vhpi_is_verilog_scope')
+ANF: scsd_xprop_is_enabled('simv: undefined symbol: scsd_xprop_is_enabled')
+ANF: scsd_xprop_sig_is_promoted('simv: undefined symbol: scsd_xprop_sig_is_promoted')
+ANF: scsd_xprop_int_xvalue('simv: undefined symbol: scsd_xprop_int_xvalue')
+ANF: scsd_xprop_bool_xvalue('simv: undefined symbol: scsd_xprop_bool_xvalue')
+ANF: scsd_xprop_enum_xvalue('simv: undefined symbol: scsd_xprop_enum_xvalue')
+ANF: scsd_xprop_register_merge_mode_cb('simv: undefined symbol: scsd_xprop_register_merge_mode_cb')
+ANF: scsd_xprop_delete_merge_mode_cb('simv: undefined symbol: scsd_xprop_delete_merge_mode_cb')
+ANF: scsd_xprop_get_merge_mode('simv: undefined symbol: scsd_xprop_get_merge_mode')
+ANF: scsd_thread_get_info('simv: undefined symbol: scsd_thread_get_info')
+ANF: scsd_thread_vc_init('simv: undefined symbol: scsd_thread_vc_init')
+ANF: scsd_master_set_delta_sync_cbk('simv: undefined symbol: scsd_master_set_delta_sync_cbk')
+ANF: scsd_fgp_get_fsdb_cores('simv: undefined symbol: scsd_fgp_get_fsdb_cores')
+ANF: msvEnableDumpingMode('simv: undefined symbol: msvEnableDumpingMode')
+ANF: msvGetVersion('simv: undefined symbol: msvGetVersion')
+ANF: msvGetInstProp('simv: undefined symbol: msvGetInstProp')
+ANF: msvIsSpiceEngineReady('simv: undefined symbol: msvIsSpiceEngineReady')
+ANF: msvSetAddProbeCallback('simv: undefined symbol: msvSetAddProbeCallback')
+ANF: msvGetInstHandle('simv: undefined symbol: msvGetInstHandle')
+ANF: msvGetProbeByInst('simv: undefined symbol: msvGetProbeByInst')
+ANF: msvGetSigHandle('simv: undefined symbol: msvGetSigHandle')
+ANF: msvGetProbeBySig('simv: undefined symbol: msvGetProbeBySig')
+ANF: msvGetProbeInfo('simv: undefined symbol: msvGetProbeInfo')
+ANF: msvRelease('simv: undefined symbol: msvRelease')
+ANF: msvSetVcCallbackFunc('simv: undefined symbol: msvSetVcCallbackFunc')
+ANF: msvCheckVcCallback('simv: undefined symbol: msvCheckVcCallback')
+ANF: msvAddVcCallback('simv: undefined symbol: msvAddVcCallback')
+ANF: msvRemoveVcCallback('simv: undefined symbol: msvRemoveVcCallback')
+ANF: msvGetLatestValue('simv: undefined symbol: msvGetLatestValue')
+ANF: msvSetEndofSimCallback('simv: undefined symbol: msvSetEndofSimCallback')
+ANF: msvIgnoredProbe('simv: undefined symbol: msvIgnoredProbe')
+ANF: msvGetThruNetInfo('simv: undefined symbol: msvGetThruNetInfo')
+ANF: msvFreeThruNetInfo('simv: undefined symbol: msvFreeThruNetInfo')
+ANF: PI_ace_get_output_time_unit('simv: undefined symbol: PI_ace_get_output_time_unit')
+ANF: PI_ace_sim_sync('simv: undefined symbol: PI_ace_sim_sync')
+ANF: msvGetRereadInitFile('simv: undefined symbol: msvGetRereadInitFile')
+ANF: msvSetBeforeRereadCallback('simv: undefined symbol: msvSetBeforeRereadCallback')
+ANF: msvSetAfterRereadCallback('simv: undefined symbol: msvSetAfterRereadCallback')
+ANF: msvSetForceCallback('simv: undefined symbol: msvSetForceCallback')
+ANF: msvSetReleaseCallback('simv: undefined symbol: msvSetReleaseCallback')
+ANF: msvGetForceStatus('simv: undefined symbol: msvGetForceStatus')
+ANF: vhdi_dt_get_type('simv: undefined symbol: vhdi_dt_get_type')
+ANF: vhdi_dt_get_key('simv: undefined symbol: vhdi_dt_get_key')
+ANF: vhdi_dt_get_vhdl_enum_info('simv: undefined symbol: vhdi_dt_get_vhdl_enum_info')
+ANF: vhdi_dt_get_vhdl_physical_info('simv: undefined symbol: vhdi_dt_get_vhdl_physical_info')
+ANF: vhdi_dt_get_vhdl_array_info('simv: undefined symbol: vhdi_dt_get_vhdl_array_info')
+ANF: vhdi_dt_get_vhdl_record_info('simv: undefined symbol: vhdi_dt_get_vhdl_record_info')
+ANF: vhdi_def_traverse_module('simv: undefined symbol: vhdi_def_traverse_module')
+ANF: vhdi_def_traverse_scope('simv: undefined symbol: vhdi_def_traverse_scope')
+ANF: vhdi_def_traverse_variable('simv: undefined symbol: vhdi_def_traverse_variable')
+ANF: vhdi_def_get_module_id_by_vhpi('simv: undefined symbol: vhdi_def_get_module_id_by_vhpi')
+ANF: vhdi_def_get_handle_by_module_id('simv: undefined symbol: vhdi_def_get_handle_by_module_id')
+ANF: vhdi_def_get_variable_info_by_vhpi('simv: undefined symbol: vhdi_def_get_variable_info_by_vhpi')
+ANF: vhdi_def_free('simv: undefined symbol: vhdi_def_free')
+ANF: vhdi_ist_traverse_scope('simv: undefined symbol: vhdi_ist_traverse_scope')
+ANF: vhdi_ist_traverse_variable('simv: undefined symbol: vhdi_ist_traverse_variable')
+ANF: vhdi_ist_convert_by_vhpi('simv: undefined symbol: vhdi_ist_convert_by_vhpi')
+ANF: vhdi_ist_clone('simv: undefined symbol: vhdi_ist_clone')
+ANF: vhdi_ist_free('simv: undefined symbol: vhdi_ist_free')
+ANF: vhdi_ist_hash_key('simv: undefined symbol: vhdi_ist_hash_key')
+ANF: vhdi_ist_compare('simv: undefined symbol: vhdi_ist_compare')
+ANF: vhdi_ist_get_value_addr('simv: undefined symbol: vhdi_ist_get_value_addr')
+ANF: vhdi_set_scsd_callback('simv: undefined symbol: vhdi_set_scsd_callback')
+ANF: vhdi_cbk_set_force_callback('simv: undefined symbol: vhdi_cbk_set_force_callback')
+ANF: vhdi_trigger_init_force('simv: undefined symbol: vhdi_trigger_init_force')
+ANF: vhdi_ist_check_scsd_callback('simv: undefined symbol: vhdi_ist_check_scsd_callback')
+ANF: vhdi_ist_add_scsd_callback('simv: undefined symbol: vhdi_ist_add_scsd_callback')
+ANF: vhdi_ist_remove_scsd_callback('simv: undefined symbol: vhdi_ist_remove_scsd_callback')
+ANF: vhdi_ist_get_scsd_user_data('simv: undefined symbol: vhdi_ist_get_scsd_user_data')
+ANF: vhdi_add_time_change_callback('simv: undefined symbol: vhdi_add_time_change_callback')
+ANF: vhdi_get_real_value_by_value_addr('simv: undefined symbol: vhdi_get_real_value_by_value_addr')
+ANF: vhdi_get_64_value_by_value_addr('simv: undefined symbol: vhdi_get_64_value_by_value_addr')
+ANF: vhdi_xprop_inst_is_promoted('simv: undefined symbol: vhdi_xprop_inst_is_promoted')
+ANF: vdi_ist_convert_by_vhdi('simv: undefined symbol: vdi_ist_convert_by_vhdi')
+ANF: vhdi_ist_get_module_id('simv: undefined symbol: vhdi_ist_get_module_id')
+ANF: vhdi_refine_foreign_scope_type('simv: undefined symbol: vhdi_refine_foreign_scope_type')
+ANF: vhdi_flush_callback('simv: undefined symbol: vhdi_flush_callback')
+ANF: vhdi_set_orig_name('simv: undefined symbol: vhdi_set_orig_name')
+ANF: vhdi_set_dump_pt('simv: undefined symbol: vhdi_set_dump_pt')
+ANF: vhdi_get_fsdb_option('simv: undefined symbol: vhdi_get_fsdb_option')
+ANF: vhdi_fgp_get_mode('simv: undefined symbol: vhdi_fgp_get_mode')
+ANF: vhdi_node_register_composite_var('simv: undefined symbol: vhdi_node_register_composite_var')
+ANF: vhdi_node_analysis('simv: undefined symbol: vhdi_node_analysis')
+ANF: vhdi_node_id('simv: undefined symbol: vhdi_node_id')
+ANF: vhdi_node_ist_check_scsd_callback('simv: undefined symbol: vhdi_node_ist_check_scsd_callback')
+ANF: vhdi_node_ist_add_scsd_callback('simv: undefined symbol: vhdi_node_ist_add_scsd_callback')
+ANF: vhdi_node_ist_get_value_addr('simv: undefined symbol: vhdi_node_ist_get_value_addr')
+VCS compile option:
+ option[0]: simv
+ option[1]: +v2k
+ option[2]: +neg_tchk
+ option[3]: +vcs+flush+all
+ option[4]: -a
+ option[5]: compile.log
+ option[6]: +lint=TFIPC-L
+ option[7]: +fsdb+autoflush
+ option[8]: -a
+ option[9]: run.log
+ option[10]: /SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/bin/vcs1
+ option[11]: -Mcc=gcc
+ option[12]: -Mcplusplus=g++
+ option[13]: -Masflags=
+ option[14]: -Mcfl= -pipe -fPIC -O -I/SM01/eda/synopsys/vcs/P-2019.06-SP1/include 
+ option[15]: -Mxcflags= -pipe -fPIC -I/SM01/eda/synopsys/vcs/P-2019.06-SP1/include
+ option[16]: -Mldflags= -rdynamic 
+ option[17]: -Mout=simv
+ option[18]: -Mamsrun=
+ option[19]: -Mvcsaceobjs=
+ option[20]: -Mobjects= /SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/libvirsim.so /SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/liberrorinf.so /SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/libsnpsmalloc.so /SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/libvfs.so /SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/VCS/linux64/pli.a 
+ option[21]: -Mexternalobj=
+ option[22]: -Msaverestoreobj=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/vcs_save_restore_new.o
+ option[23]: -Mcrt0=
+ option[24]: -Mcrtn=
+ option[25]: -Mcsrc=
+ option[26]: -Msyslibs=-ldl -lm 
+ option[27]: -l
+ option[28]: compile.log
+ option[29]: -l
+ option[30]: run.log
+ option[31]: -Xvcs_run_simv=1
+ option[32]: -full64
+ option[33]: +v2k
+ option[34]: -timescale=1ns/1ps
+ option[35]: -debug_access+all+bc
+ option[36]: +vpi
+ option[37]: +vcsd
+ option[38]: +memcbk
+ option[39]: +itf+/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib/vcsdp.tab
+ option[40]: -debug_region+cell
+ option[41]: +neg_tchk
+ option[42]: +vcs+flush+all
+ option[43]: -o
+ option[44]: simv
+ option[45]: +lint=TFIPC-L
+ option[46]: -P
+ option[47]: /SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/VCS/linux64/novas.tab
+ option[48]: +fsdb+autoflush
+ option[49]: -picarchive
+ option[50]: -sverilog
+ option[51]: -gen_obj
+ option[52]: -f
+ option[53]: filelist.f
+ option[54]: timescale=1ns/1ps
+Chronologic Simulation VCS Release P-2019.06-SP1_Full64
+Linux 3.10.0-1160.el7.x86_64 #1 SMP Tue Aug 18 14:50:17 EDT 2020 x86_64
+CPU cores: 80
+Limit information:
+======================================
+cputime		unlimited
+filesize		unlimited
+datasize		unlimited
+stacksize		8192 kbytes
+coredumpsize		0 kbytes
+memoryuse		unlimited
+vmemoryuse		unlimited
+descriptors		4096
+memorylocked		64 kbytes
+maxproc		2059024
+======================================
+(Special)Runtime environment variables:
+
+Runtime environment variables:
+SNPSHOME=/SM01/eda/synopsys
+VNCDESKTOP=x11
+DISPLAYNUM=8
+XDG_SESSION_ID=3ddb91da1e4e415b
+QRC_HOME=/SM01/eda/cadence/EXT182
+TCAD_HOME=/SM01/eda/synopsys/sentaurus/T-2022.03-SP2
+HOSTNAME=SMW4
+UNAME=/bin/uname
+CDSROOT=/SM01/eda/cadence/IC618
+SCRNAME=vcs
+VCS_DEPTH=0
+TERM=xterm-256color
+XDG_MENU_PREFIX=gnome-
+VTE_VERSION=5204
+SHELL=/bin/bash
+HISTSIZE=1000
+MAKEFLAGS=
+LC_DIR=/SM01/eda/synopsys/lc/R-2020.09-SP4
+SSH_CLIENT=10.40.4.41 4859 22
+GNOME_TERMINAL_SCREEN=/org/gnome/Terminal/screen/36ed2e3b_bae1_4d2d_a618_62322ab71ad3
+LD_PRELOAD=/usr/lib64/libssl.so.1.0.2k:/usr/lib64/libcrypto.so.1.0.2k
+CDS_LOAD_ENV=CWD
+VCS_LOG_FILE=run.log
+QTDIR=/usr/lib64/qt-3.3
+EMX_HOME=/SM01/eda/cadence/EMX/EMX20232
+QTINC=/usr/lib64/qt-3.3/include
+SSH_TTY=/dev/pts/6
+LC_ALL=C
+PULSE_SERVER=/tmp/.vnc-1222/run/session-11540aedc1fd4a68/pulse/native
+XDG_SESSION_CLASS=user
+QT_GRAPHICSSYSTEM_CHECKED=1
+USER=bs202364830881
+LD_LIBRARY_PATH=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/lib:/SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/IUS/LINUX64:/SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/VCS/LINUX64
+LS_COLORS=rs=0:di=38;5;27:ln=38;5;51:mh=44;38;5;15:pi=40;38;5;11:so=38;5;13:do=38;5;5:bd=48;5;232;38;5;11:cd=48;5;232;38;5;3:or=48;5;232;38;5;9:mi=05;48;5;232;38;5;15:su=48;5;196;38;5;15:sg=48;5;11;38;5;16:ca=48;5;196;38;5;226:tw=48;5;10;38;5;16:ow=48;5;10;38;5;21:st=48;5;21;38;5;15:ex=38;5;34:*.tar=38;5;9:*.tgz=38;5;9:*.arc=38;5;9:*.arj=38;5;9:*.taz=38;5;9:*.lha=38;5;9:*.lz4=38;5;9:*.lzh=38;5;9:*.lzma=38;5;9:*.tlz=38;5;9:*.txz=38;5;9:*.tzo=38;5;9:*.t7z=38;5;9:*.zip=38;5;9:*.z=38;5;9:*.Z=38;5;9:*.dz=38;5;9:*.gz=38;5;9:*.lrz=38;5;9:*.lz=38;5;9:*.lzo=38;5;9:*.xz=38;5;9:*.bz2=38;5;9:*.bz=38;5;9:*.tbz=38;5;9:*.tbz2=38;5;9:*.tz=38;5;9:*.deb=38;5;9:*.rpm=38;5;9:*.jar=38;5;9:*.war=38;5;9:*.ear=38;5;9:*.sar=38;5;9:*.rar=38;5;9:*.alz=38;5;9:*.ace=38;5;9:*.zoo=38;5;9:*.cpio=38;5;9:*.7z=38;5;9:*.rz=38;5;9:*.cab=38;5;9:*.jpg=38;5;13:*.jpeg=38;5;13:*.gif=38;5;13:*.bmp=38;5;13:*.pbm=38;5;13:*.pgm=38;5;13:*.ppm=38;5;13:*.tga=38;5;13:*.xbm=38;5;13:*.xpm=38;5;13:*.tif=38;5;13:*.tiff=38;5;13:*.png=38;5;13:*.svg=38;5;13:*.svgz=38;5;13:*.mng=38;5;13:*.pcx=38;5;13:*.mov=38;5;13:*.mpg=38;5;13:*.mpeg=38;5;13:*.m2v=38;5;13:*.mkv=38;5;13:*.webm=38;5;13:*.ogm=38;5;13:*.mp4=38;5;13:*.m4v=38;5;13:*.mp4v=38;5;13:*.vob=38;5;13:*.qt=38;5;13:*.nuv=38;5;13:*.wmv=38;5;13:*.asf=38;5;13:*.rm=38;5;13:*.rmvb=38;5;13:*.flc=38;5;13:*.avi=38;5;13:*.fli=38;5;13:*.flv=38;5;13:*.gl=38;5;13:*.dl=38;5;13:*.xcf=38;5;13:*.xwd=38;5;13:*.yuv=38;5;13:*.cgm=38;5;13:*.emf=38;5;13:*.axv=38;5;13:*.anx=38;5;13:*.ogv=38;5;13:*.ogx=38;5;13:*.aac=38;5;45:*.au=38;5;45:*.flac=38;5;45:*.mid=38;5;45:*.midi=38;5;45:*.mka=38;5;45:*.mp3=38;5;45:*.mpc=38;5;45:*.ogg=38;5;45:*.ra=38;5;45:*.wav=38;5;45:*.axa=38;5;45:*.oga=38;5;45:*.spx=38;5;45:*.xspf=38;5;45:
+GNOME_TERMINAL_SERVICE=:1.89
+VNC_SYSTEMXORG=1
+CDS=/SM01/eda/cadence/IC618
+SCRIPT_NAME=vcs
+VCS_MX_HOME_INTERNAL=1
+SSH_AUTH_SOCK=/tmp/.vnc-1222/run/keyring/ssh
+MAKELEVEL=1
+SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/211182,unix/unix:/tmp/.ICE-unix/211182
+SNPSLMD_LICENSE_FILE=27000@127.0.0.1:/SM01/eda/license/SMW4/synopsys/synopsys_lic.dat
+OVA_UUM=0
+MMSIMHOME=/SM01/eda/cadence/SPECTRE/SPECTRE231
+MFLAGS=
+MGC_TESSENT_PATH=/SM01/eda/mentor/Tessent/v2021.4/
+MGC_PDF_READER=evince
+VCS_MODE_FLAG=64
+ml_seq_dir=/SM01/eda/cadence/XCELIUM/XCELIUM2303/specman/src
+GNOME_SHELL_SESSION_MODE=classic
+STARRC_HOME=/SM01/eda/synopsys/starrc/R-2020.09-SP4
+MAIL=/var/spool/mail/bs202364830881
+PATH=.:/SM01/eda/synopsys/fm/R-2020.09-SP4/bin:/SM01/eda/synopsys/starrc/R-2020.09-SP4/bin:/SM01/eda/synopsys/verdi/P-2019.06-SP1/bin:/SM01/eda/synopsys/vcs/P-2019.06-SP1/bin:/bin:/SM01/eda/synopsys/fusioncompiler/R-2020.09/bin:/SM01/eda/synopsys/icc2/icc2/bin:/SM01/eda/synopsys/prime/V-2023.12/bin:/bin:/SM01/eda/synopsys/syn/R-2020.09-SP4/linux64/syn/bin:/SM01/eda/synopsys/icc/R-2020.09-SP4/bin:/SM01/eda/synopsys/scl/2021.03/linux64/bin:/SM01/eda/synopsys/wv/P-2019.06-SP1-2/bin:/SM01/eda/synopsys/icwbev_plus/O-2018.06-SP2/bin:/SM01/eda/jEdit//bin:/SM01/eda/synopsys/sentaurus/T-2022.03-SP2/bin:/SM01/eda/synopsys/spyglass/SPYGLASS2018.09-SP1/SPYGLASS_HOME/bin:/SM01/eda/synopsys/hspice/V-2023.12/hspice/bin:/SM01/eda/synopsys/lc/R-2020.09-SP4/bin:/SM01/eda/synopsys/lc/R-2020.09-SP4/admin/install/lc/bin:/usr/lib64/qt-3.3/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/sbin:/SM03/home/bs2023/bs202364830881/.local/bin:/SM03/home/bs2023/bs202364830881/bin:/SM01/eda/cadence/IC618/tools/dfII/bin:/SM01/eda/cadence/IC618/tools/plot/bin:/SM01/eda/cadence/SPECTRE/SPECTRE231/bin:/SM01/eda/cadence/SPECTRE/SPECTRE231/tools/relxpert/bin:/SM01/eda/cadence/EXT182/bin:/SM01/eda/cadence/GENUS152/tools/bin:/SM01/eda/cadence/JLS191/bin:/SM01/eda/cadence/INNOVUS191/bin:/SM01/eda/cadence/CTOS142/bin:/SM01/eda/cadence/JASPER/jasper_2024.03/bin:/SM01/eda/cadence/CONFRML152/bin:/SM01/eda/cadence/XCELIUM/XCELIUM2303/bin:/SM01/eda/cadence/XCELIUM/XCELIUM2303/tools/bin::/SM01/eda/cadence/XCELIUM/XCELIUM2303/tools/vtools/vfault/bin:/SM01/eda/cadence/ET151/bin:/SM01/eda/cadence/EMX/EMX20232/bin:/tools/bin:/SM01/eda/mentor/Calibre2024/aoj_202401/aoj_cal_2024.1_28.16/bin:/SM01/eda/mentor/modelsim101c/modeltech/bin:/ws/eda/mentor/tanner/tanner2021/tanner/bin:/SM01/eda/mentor/Tessent/v2021.4//bin
+DESKTOP_SESSION=gnome-classic
+QT_IM_MODULE=ibus
+VERDI_HOME=/SM01/eda/synopsys/verdi/P-2019.06-SP1
+CALIBRE_HOME=/SM01/eda/mentor/Calibre2024/aoj_202401/aoj_cal_2024.1_28.16
+CADENCE_DIR=/SM01/eda/cadence/IC618
+CDSDIR=/SM01/eda/cadence/IC618
+PWD=/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/3_simulation_postdc
+MGC_CALIBRE_LAYOUT_SERVER=SMW4:9189
+XDG_SESSION_TYPE=x11
+VCS_HOME=/SM01/eda/synopsys/vcs/P-2019.06-SP1
+XMODIFIERS=@im=ibus
+MGC_CALIBRE_SAVE_ALL_RUNSET_VALUES=1
+FM_HOME=/SM01/eda/synopsys/fm/R-2020.09-SP4
+LANG=C
+uvm_home=/SM01/eda/cadence/XCELIUM/XCELIUM2303/tools/uvm
+MGC_CALIBRE_SCHEMATIC_SERVER=SMW4:9199
+KDEDIRS=/usr
+ICC_HOME=/SM01/eda/synopsys/icc/R-2020.09-SP4
+VMR_MODE_FLAG=64
+CDSHOME=/SM01/eda/cadence/IC618
+CDS_Netlisting_Mode=Analog
+SYN_DIR=/SM01/eda/synopsys/syn/R-2020.09-SP4
+LM_LICENSE_FILE=/SM01/eda/license/SMW4/synopsys/synopsys_lic.dat
+QRC_MOS_LW_PRECISION=Y
+HISTCONTROL=ignoredups
+VCS_ARG_ADDED_FOR_TMP=1
+SNPS_VCS_TMPDIR=/tmp/vcs_20260518035423_146807
+SG_HOME=/SM01/eda/synopsys/spyglass/SPYGLASS2018.09-SP1/SPYGLASS_HOME
+SHLVL=4
+HOME=/SM03/home/bs2023/bs202364830881
+ICWBEV=/SM01/eda/synopsys/icwbev_plus/O-2018.06-SP2
+TANNER_PATH=/ws/eda/mentor/tanner/tanner2021/tanner
+ICC2_HOME=/SM01/eda/synopsys/icc2/icc2
+MGC_HOME=/SM01/eda/mentor
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+CDS_AUTO_64BIT=ALL
+CADHOME=/SM01/eda/cadence
+VCS_COM=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64/bin/vcs1
+MGC_LIB_PATH=/SM01/eda/mentor/Calibre2024/aoj_202401/aoj_cal_2024.1_28.16/lib
+LOGNAME=bs202364830881
+QTLIB=/usr/lib64/qt-3.3/lib
+MGLS_LICENSE_FILE=/SM01/eda/license/SMW4/mentor/mentor_lic.dat
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/.vnc-1222/run/session-11540aedc1fd4a68/bus
+SSH_CONNECTION=10.40.4.41 4859 10.32.86.14 22
+XDG_DATA_DIRS=/SM03/home/bs2023/bs202364830881/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+SOCV_KIT_HOME=/SM01/eda/cadence/XCELIUM/XCELIUM2303/kits/VerificationKit
+CDS_LIC_FILE=/SM01/eda/license/SMW4/cadence/cadence_lic.dat
+MOZILLA_HOME=/usr/bin/firefox
+TSMC_CAL_DFM_PATH=/opt/PDKs/tsmc/CRNxxG/Calibre/lvs/DFM
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+SCL_HOME=/SM01/eda/synopsys/scl/2021.03
+sysc_uni_pwd=/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/3_simulation_postdc
+CDS_ENABLE_VMS=1
+DISPLAY=:8
+XDG_RUNTIME_DIR=/tmp/.vnc-1222/run
+CDS_LIC_ONLY=1
+VCS_ARCH=linux64
+CDS_ROOT=/SM01/eda/cadence/IC618
+QT_PLUGIN_PATH=/usr/lib64/kde4/plugins:/usr/lib/kde4/plugins
+TOOL_HOME=/SM01/eda/synopsys/vcs/P-2019.06-SP1/linux64
+XDG_CURRENT_DESKTOP=GNOME
+ml_uvm=/SM01/eda/cadence/XCELIUM/XCELIUM2303/tools/uvm/uvm_lib/uvm_ml/sc/ml_uvm
+PRIME_DIR=/SM01/eda/synopsys/prime/V-2023.12
+MODELSIM_HOME=/SM01/eda/mentor/modelsim101c
+CDS_INST_DIR=/SM01/eda/cadence/IC618
+WV_HOME=/SM01/eda/synopsys/wv/P-2019.06-SP1-2
+COLORTERM=truecolor
+FS_COMPILER_HOME=/SM01/eda/synopsys/fusioncompiler/R-2020.09
+XAUTHORITY=/SM03/home/bs2023/bs202364830881/.Xauthority
+_=./simv
+OLDPWD=/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/3_simulation_postdc/simv.daidir/debug_dump/fsearch
+VCS_HEAP_EXEC=true
+VCS_PATHMAP_PRELOAD_DONE=1
+VCS_EXEC_DONE=1
+DVE=/SM01/eda/synopsys/vcs/P-2019.06-SP1/gui/dve
+SPECMAN_OUTPUT_TO_TTY=1
+FLEXLM_BORROWFILE=/SM03/home/bs2023/bs202364830881/.SMW4-borrow.txt
+Runtime command line arguments:
+argv[0]=simv
+argv[1]=+v2k
+argv[2]=+neg_tchk
+argv[3]=+vcs+flush+all
+argv[4]=-a
+argv[5]=compile.log
+argv[6]=+lint=TFIPC-L
+argv[7]=+fsdb+autoflush
+argv[8]=-a
+argv[9]=run.log
+320 profile - 100
+          CPU/Mem usage: 0.070 sys,  0.320 user,  324.44M mem
+321 Elapsed time:    0:00:01    Mon May 18 11:54:33 2026
+322 pliAppInit
+323 FSDB_GATE is set.
+324 FSDB_RTL is set.
+325 FSDB_RTL is set.
+326 FSDB_FIELDTYPE is set.
+327 Enable Parallel Dumping.
+328 pliAppMiscSet: New Sim Round
+329 pliEntryInit
+330 LIBSSCORE=found /SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/lib/LINUXAMD64/libsscore_vcs201906.so through $NOVAS_HOME setting.
+331 FSDB Dumper for VCS, Release Verdi_P-2019.06-SP1, Linux x86_64/64bit, 08/20/2019
+332 (C) 1996 - 2019 by Synopsys, Inc.
+333 sps_call_fsdbDumpfile_main at 0 : ./tb/tb_function_gen.v(27)
+334 argv[0]: (tb_function_gen.fsdb)
+335 *Verdi* : Create FSDB file 'tb_function_gen.fsdb'
+336 compile option from '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/3_simulation_postdc/simv.daidir/vcs_rebuild'.
+337   "vcs '-full64' '-sverilog' '+v2k' '-timescale=1ns/1ps' '-debug_all' '+neg_tchk' '+vcs+flush+all' '-o' 'simv' '-l' 'compile.log' '+lint=TFIPC-L' '-f' 'filelist.f' '-P' '/SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/VCS/linux64/novas.tab' '/SM01/eda/synopsys/verdi/P-2019.06-SP1/share/PLI/VCS/linux64/pli.a' '-R' '+fsdb+autoflush' '-l' 'run.log' 2>&1"
+338 DVDI_is_vir_unload_enabled is enable
+339 FSDB_VCS_ENABLE_NATIVE_VC is enable
+340 sps_call_fsdbDumpvars_vd_main at 0 : ./tb/tb_function_gen.v(28)
+341 [spi_vcs_vd_ppi_create_root]: no upf option
+342 FSDB dumper cannot dump UPF related power signal ($power_tree): no ppiPowerNetwork.
+343 Power dumping is enabled and VIR_REDUCTION may not work.
+344 *Verdi* : Begin traversing the scopes, layer (0).
+345 *Verdi* : End of traversing.
+346 pliAppHDL_DumpVarComplete traverse var: profile - 
+          CPU/Mem usage: 0.130 sys,  0.870 user,  451.48M mem
+                   incr: 0.050 sys,  0.540 user,  35.05M mem
+                   accu: 0.050 sys,  0.540 user,  35.05M mem
+              accu incr: 0.050 sys,  0.540 user,  35.05M mem
+
+          Count usage: 175902 var,  113994 idcode,  64986 callback
+                 incr: 175902 var,  113994 idcode,  64986 callback
+                 accu: 175902 var,  113994 idcode,  64986 callback
+            accu incr: 175902 var,  113994 idcode,  64986 callback
+347 Elapsed time:    0:00:02    Mon May 18 11:54:34 2026
+348 pliAppHDL_DumpVarComplete: profile - 
+          CPU/Mem usage: 0.130 sys,  0.880 user,  454.49M mem
+                   incr: 0.000 sys,  0.010 user,  3.01M mem
+                   accu: 0.050 sys,  0.550 user,  38.06M mem
+              accu incr: 0.000 sys,  0.010 user,  3.01M mem
+
+          Count usage: 175902 var,  113994 idcode,  64986 callback
+                 incr: 0 var,  0 idcode,  0 callback
+                 accu: 175902 var,  113994 idcode,  64986 callback
+            accu incr: 0 var,  0 idcode,  0 callback
+349 Elapsed time:    0:00:02    Mon May 18 11:54:34 2026
+350 End of simulation at 797500
+351 Elapsed time:    0:00:02    Mon May 18 11:54:34 2026
+352 Begin FSDB profile info:
+353 FSDB Writer : bc1(172775) bcn(1203) mtf/stf(0/0)
+FSDB Writer elapsed time : flush(0.046397) io wait(0.000000) theadpool wait(0.000000) target functin(0.000000)
+FSDB Writer cpu time : MT Compression : 0
+354 End FSDB profile info
+355 Parallel profile    -  Flush:3 Expand:0 ProduceWait:0 ConsumerWait:0 BlockUsed:1
+356                        ProduceTime:1.127297982 ConsumerTime:0.000000000 Buffer:64MB
+357 SimExit
+358 Elapsed time:    0:00:02    Mon May 18 11:54:34 2026
+359 Sim process exit

@@ -1,0 +1,36 @@
+PIC_LD=ld
+
+ARCHIVE_OBJS=
+ARCHIVE_OBJS += _147776_archive_1.so
+_147776_archive_1.so : archive.0/_147776_archive_1.a
+	@$(AR) -s $<
+	@$(PIC_LD) -shared  -Bsymbolic  -o .//../simv.daidir//_147776_archive_1.so --whole-archive $< --no-whole-archive
+	@rm -f $@
+	@ln -sf .//../simv.daidir//_147776_archive_1.so $@
+
+
+
+
+
+O0_OBJS =
+
+$(O0_OBJS) : %.o: %.c
+	$(CC_CG) $(CFLAGS_O0) -c -o $@ $<
+ 
+
+%.o: %.c
+	$(CC_CG) $(CFLAGS_CG) -c -o $@ $<
+CU_UDP_OBJS = \
+objs/udps/vCfas.o objs/udps/IEZrF.o objs/udps/pNgf5.o objs/udps/VaC89.o objs/udps/ecrIU.o  \
+objs/udps/AubIW.o objs/udps/D2wHf.o objs/udps/uYEPC.o objs/udps/B5v2R.o objs/udps/JDF1s.o  \
+objs/udps/U7Vwg.o objs/udps/i2VqJ.o objs/udps/CjLsY.o objs/udps/exIG1.o objs/udps/sk4QJ.o  \
+objs/udps/gSqMj.o objs/udps/Cpxa2.o 
+
+CU_LVL_OBJS = \
+SIM_l.o 
+
+MAIN_OBJS = \
+objs/amcQw_d.o 
+
+CU_OBJS = $(MAIN_OBJS) $(ARCHIVE_OBJS) $(CU_UDP_OBJS) $(CU_LVL_OBJS)
+

@@ -1,0 +1,12 @@
+# Version:1.0 MMMC View Definition File
+# Do Not Remove Above Line
+create_op_cond -name gblibtt -library_file {/SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.lib} -P {10} -V {1.8} -T {25}
+create_library_set -name gblibset -timing {/SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_ss_1p62v_125c.lib /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.lib /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_ff_1p98v_m40c.lib}
+create_constraint_mode -name soc_constrain -sdc_files {../postdc/function_gen.sdc}
+create_delay_corner -name mydelaycorner -library_set {gblibset}
+#create_delay_corner -name mydelaycorner -library_set {gblibset} -rc_corner myrccorner
+
+
+#create_rc_corner -name myrccorner  -cap_table -xxx.captbl -T 50
+create_analysis_view -name analyview1 -constraint_mode {soc_constrain} -delay_corner {mydelaycorner}
+set_analysis_view -setup {analyview1} -hold {analyview1}

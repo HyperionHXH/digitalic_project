@@ -1,0 +1,100 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nets
+        -max_paths 1
+        -transition_time
+        -capacitance
+Design : function_gen
+Version: R-2020.09-SP4
+Date   : Mon May 18 00:29:19 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt_1p8v_25c   Library: scx_csm_18ic_tt_1p8v_25c
+Wire Load Model Mode: top
+
+  Startpoint: u_calc_core/u_div/den_pipe_reg_0__1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_calc_core/u_div/rem_pipe_reg_1__21_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  function_gen       ForQA                 scx_csm_18ic_tt_1p8v_25c
+
+Attributes:
+    d - dont_touch
+    u - dont_use
+   mo - map_only
+   so - size_only
+    i - ideal_net or ideal_network
+  inf - infeasible path
+
+  Point                                       Fanout       Cap     Trans      Incr       Path      Attributes
+  -------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                     0.0000     0.0000
+  clock network delay (ideal)                                               0.0000     0.0000
+  u_calc_core/u_div/den_pipe_reg_0__1_/CK (DFFTRX4)               0.0000    0.0000 #   0.0000 r
+  u_calc_core/u_div/den_pipe_reg_0__1_/Q (DFFTRX4)                0.1020    0.2138     0.2138 r
+  u_calc_core/u_div/den_pipe_0__1_ (net)        5       0.0429              0.0000     0.2138 r
+  u_calc_core/u_div/U4164/Y (INVX4)                               0.0279    0.0221     0.2359 f
+  u_calc_core/u_div/n4186 (net)                 1       0.0034              0.0000     0.2359 f
+  u_calc_core/u_div/U4166/Y (AOI211X4)                            0.0355    0.2899     0.5258 r
+  u_calc_core/u_div/n4187 (net)                 1       0.0034              0.0000     0.5258 r
+  u_calc_core/u_div/U4167/Y (AOI221X4)                            0.0314    0.1449     0.6707 f
+  u_calc_core/u_div/n4188 (net)                 1       0.0034              0.0000     0.6707 f
+  u_calc_core/u_div/U4168/Y (AOI221X4)                            0.0364    0.2450     0.9157 r
+  u_calc_core/u_div/n4191 (net)                 1       0.0034              0.0000     0.9157 r
+  u_calc_core/u_div/U4169/Y (AOI221X4)                            0.0314    0.1452     1.0609 f
+  u_calc_core/u_div/n4192 (net)                 1       0.0034              0.0000     1.0609 f
+  u_calc_core/u_div/U4170/Y (AOI221X4)                            0.0364    0.2450     1.3059 r
+  u_calc_core/u_div/n4195 (net)                 1       0.0034              0.0000     1.3059 r
+  u_calc_core/u_div/U4171/Y (AOI221X4)                            0.0314    0.1452     1.4510 f
+  u_calc_core/u_div/n4196 (net)                 1       0.0034              0.0000     1.4510 f
+  u_calc_core/u_div/U4172/Y (AOI221X4)                            0.0364    0.2450     1.6961 r
+  u_calc_core/u_div/n4199 (net)                 1       0.0034              0.0000     1.6961 r
+  u_calc_core/u_div/U4173/Y (AOI221X4)                            0.0314    0.1452     1.8412 f
+  u_calc_core/u_div/n4200 (net)                 1       0.0034              0.0000     1.8412 f
+  u_calc_core/u_div/U4174/Y (AOI221X4)                            0.0364    0.2450     2.0862 r
+  u_calc_core/u_div/n4203 (net)                 1       0.0034              0.0000     2.0862 r
+  u_calc_core/u_div/U4175/Y (AOI221X4)                            0.0314    0.1451     2.2314 f
+  u_calc_core/u_div/n4204 (net)                 1       0.0034              0.0000     2.2314 f
+  u_calc_core/u_div/U4176/Y (AOI221X4)                            0.0364    0.2450     2.4764 r
+  u_calc_core/u_div/n4207 (net)                 1       0.0034              0.0000     2.4764 r
+  u_calc_core/u_div/U4177/Y (AOI221X4)                            0.0311    0.1450     2.6213 f
+  u_calc_core/u_div/n4208 (net)                 1       0.0032              0.0000     2.6213 f
+  u_calc_core/u_div/U4178/Y (AOI211X4)                            0.0430    0.2708     2.8921 r
+  u_calc_core/u_div/n4217 (net)                 1       0.0078              0.0000     2.8921 r
+  u_calc_core/u_div/U4186/Y (AND4X4)                              0.0606    0.1410     3.0331 r
+  u_calc_core/u_div/n4220 (net)                 1       0.0146              0.0000     3.0331 r
+  u_calc_core/u_div/U4187/Y (NAND3BX4)                            0.0846    0.0743     3.1074 f
+  u_calc_core/u_div/N42 (net)                   3       0.0220              0.0000     3.1074 f
+  u_calc_core/u_div/U4188/Y (OR2X4)                               0.0530    0.1453     3.2528 f
+  u_calc_core/u_div/n4247 (net)                 3       0.0139              0.0000     3.2528 f
+  u_calc_core/u_div/U4012/Y (BUFX3)                               0.2849    0.2546     3.5074 f
+  u_calc_core/u_div/n3778 (net)                10       0.1903              0.0000     3.5074 f
+  u_calc_core/u_div/U4215/Y (OAI2BB2X4)                           0.1125    0.1176     3.6251 r
+  u_calc_core/u_div/N4434 (net)                 1       0.0032              0.0000     3.6251 r
+  u_calc_core/u_div/rem_pipe_reg_1__21_/D (DFFHQX4)               0.1125    0.0000     3.6251 r
+  data arrival time                                                                    3.6251
+
+  clock clk (rise edge)                                                     5.0000     5.0000
+  clock network delay (ideal)                                               0.0000     5.0000
+  clock uncertainty                                                        -1.0000     4.0000
+  u_calc_core/u_div/rem_pipe_reg_1__21_/CK (DFFHQX4)                        0.0000     4.0000 r
+  library setup time                                                       -0.1012     3.8988
+  data required time                                                                   3.8988
+  -------------------------------------------------------------------------------------------------------------------
+  data required time                                                                   3.8988
+  data arrival time                                                                   -3.6251
+  -------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                          0.2737
+
+
+1

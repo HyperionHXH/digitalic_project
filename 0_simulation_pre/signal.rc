@@ -1,0 +1,62 @@
+Magic 271485
+Revision Verdi_P-2019.06-SP1
+
+; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
+viewPort 0 25 1920 378 164 77
+
+; File list:
+; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
+openDirFile -d / "" "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/tb_function_gen.fsdb"
+
+; file time scale:
+; fileTimeScale ### s|ms|us|ns|ps
+
+; signal spacing:
+signalSpacing 5
+
+; windowTimeUnit is used for zoom, cursor & marker
+; waveform viewport range
+zoom 9825.000000 992325.000000
+cursor 0.000000
+marker 0.000000
+
+; user define markers
+; userMarker time_pos marker_name color linestyle
+; visible top row signal index
+top 0
+; marker line index
+markerPos 6
+
+; event list
+; addEvent event_name event_expression
+; curEvent event_name
+
+
+
+COMPLEX_EVENT_BEGIN
+
+
+COMPLEX_EVENT_END
+
+
+
+; toolbar current search type
+; curSTATUS search_type
+curSTATUS ByChange
+
+
+addGroup "G1"
+activeDirFile "" "/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/tb_function_gen.fsdb"
+addSignal -h 35 -UNSIGNED -OCT /tb_function_gen/dut/a[11:0]
+addSignal -h 35 -UNSIGNED -OCT -holdScope b[11:0]
+addSignal -h 35 -UNSIGNED -OCT -holdScope c[11:0]
+addSignal -h 35 -UNSIGNED -OCT -holdScope d[11:0]
+addSignal -h 35 -UNSIGNED -OCT /tb_function_gen/y[12:0]
+addSignal -h 15 /tb_function_gen/dut/clk
+addGroup "G2"
+addSignal -h 35 -UNSIGNED -OCT /tb_function_gen/expected_y_q[12:0]
+addGroup "G3"
+
+; getSignalForm Scope Hierarchy Status
+; active file of getSignalForm
+

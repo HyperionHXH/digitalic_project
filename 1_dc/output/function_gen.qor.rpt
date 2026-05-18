@@ -1,0 +1,107 @@
+ 
+****************************************
+Report : qor
+Design : function_gen
+Version: R-2020.09-SP4
+Date   : Mon May 18 00:29:19 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              19.00
+  Critical Path Length:          3.63
+  Critical Path Slack:           0.27
+  Critical Path Clk Period:      5.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         72
+  Hierarchical Port Count:       6529
+  Leaf Cell Count:              29187
+  Buf/Inv Cell Count:           11971
+  Buf Cell Count:                6942
+  Inv Cell Count:                5029
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     23158
+  Sequential Cell Count:         6029
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   538341.254778
+  Noncombinational Area:
+                        480385.399704
+  Buf/Inv Area:         159284.665991
+  Total Buffer Area:         92370.80
+  Total Inverter Area:       66913.86
+  Macro/Black Box Area:      0.000000
+  Net Area:               6307.000000
+  -----------------------------------
+  Cell Area:           1018726.654482
+  Design Area:         1025033.654482
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         29569
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: SMW4
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    7.37
+  Logic Optimization:                 19.05
+  Mapping Optimization:               16.52
+  -----------------------------------------
+  Overall Compile Time:               48.92
+  Overall Compile Wall Clock Time:    49.54
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+ 
+****************************************
+Report : threshold voltage group
+Design : function_gen
+Version: R-2020.09-SP4
+Date   : Mon May 18 00:29:19 2026
+****************************************
+
+********************************************************************************
+                        Threshold Voltage Group Report                         
+
+Vth Group                All                Blackbox           Non-blackbox
+Name                    cells                cells                cells
+********************************************************************************
+undefined           29187 (100.00%)          0   (0.00%)      29187 (100.00%)   
+********************************************************************************
+
+Vth Group                All                Blackbox           Non-blackbox
+Name                  cell area            cell area            cell area
+********************************************************************************
+undefined      1018726.65 (100.00%)       0.00   (0.00%) 1018726.65 (100.00%)   
+********************************************************************************
+1

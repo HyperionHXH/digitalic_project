@@ -1,0 +1,166 @@
+
+                                 Formality (R)
+
+               Version R-2020.09-SP4 for linux64 - Feb 25, 2021 
+
+                    Copyright (c) 1988 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Build: 6900783
+Hostname: SMW4
+Current time: Mon May 18 10:27:52 2026
+
+Loading db file '/SM01/eda/synopsys/fm/R-2020.09-SP4/libraries/syn/gtech.db'
+source -echo -verbose ./tcl/dc_setup.tcl
+set DESIGN_NAME                     "function_gen"
+function_gen
+set REPORTS_DIR                     "reports"
+reports
+file mkdir ${REPORTS_DIR}
+set RESULTS_DIR                     "../1_dc/output"
+../1_dc/output
+set DCRM_SVF_OUTPUT_FILE            "function_gen.svf"
+function_gen.svf
+set DCRM_FINAL_VERILOG_OUTPUT_FILE  "function_gen.v"
+function_gen.v
+set FMRM_UNMATCHED_POINTS_REPORT    "unmatched_points"
+unmatched_points
+set FMRM_FAILING_SESSION_NAME       "failing_session"
+failing_session
+set FMRM_FAILING_POINTS_REPORT      "failing_points"
+failing_points
+set FMRM_ABORTED_POINTS_REPORT      "aborted_points"
+aborted_points
+set FMRM_ANALYZE_POINTS_REPORT      "analyze_points"
+analyze_points
+# specify library
+set library_dir        "/SM01/teaching/bs/digitalic/gb18_dc_lib"
+/SM01/teaching/bs/digitalic/gb18_dc_lib
+# specify timing library
+set ADDITIONAL_LINK_LIB_FILES "    ${library_dir}/scx_csm_18ic_tt_1p8v_25c.db "
+    /SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db 
+# specify RTL directory
+set rtl_dir "../0_simulation_pre/rtl"
+../0_simulation_pre/rtl
+# specify RTL
+set RTL_SOURCE_FILES " ${rtl_dir}/function_gen.v ${rtl_dir}/calc_core.v ${rtl_dir}/cos_lut.v ${rtl_dir}/calc_div.v ${rtl_dir}/calc_mul.v "
+ ../0_simulation_pre/rtl/function_gen.v ../0_simulation_pre/rtl/calc_core.v ../0_simulation_pre/rtl/cos_lut.v ../0_simulation_pre/rtl/calc_div.v ../0_simulation_pre/rtl/calc_mul.v 
+ ../0_simulation_pre/rtl/function_gen.v ../0_simulation_pre/rtl/calc_core.v ../0_simulation_pre/rtl/cos_lut.v ../0_simulation_pre/rtl/calc_div.v ../0_simulation_pre/rtl/calc_mul.v 
+# setup for handing undriven signals in the design
+set verification_set_undriven_signals x 
+Warning: 'verification_set_undriven_signals X' will be obsoleted and removed from future releases
+	 of Formality starting with S-2021.06 on all platforms. (FM-257)
+x
+# to treat simulation and synthesis mismatch messages as warning
+set_app_var hdlin_error_on_mismatch_message false
+Info:  Use of 'hdlin_error_on_mismatch_message' is deprecated,  using 'set_mismatch_message_filter -warn' instead.
+false
+#read in the SVF file
+#set_svf ${RESULTS_DIR}/${DCRM_SVF_OUTPUT_FILE}
+# read in the SVF file
+read_db -technology_library ${ADDITIONAL_LINK_LIB_FILES}
+Loading db file '/SM01/teaching/bs/digitalic/gb18_dc_lib/scx_csm_18ic_tt_1p8v_25c.db'
+1
+# read in the Ref design
+read_verilog -r ${RTL_SOURCE_FILES} -work_library WORK
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/function_gen.v'
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/calc_core.v'
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/cos_lut.v'
+Warning: INITIAL statements are not supported. (File: /SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/cos_lut.v Line: 9)  (FMR_VLOG-101)
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/calc_div.v'
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/0_simulation_pre/rtl/calc_mul.v'
+Current container set to 'r'
+1
+set_top r:/WORK/${DESIGN_NAME}
+Setting top design to 'r:/WORK/function_gen'
+Status:   Elaborating design function_gen   ...  
+Status:   Elaborating design cos_lut   ...  
+Status:   Elaborating design calc_core   ...  
+Status:   Elaborating design calc_mul  A_WIDTH=12, B_WIDTH=12 ...  
+Information: Created design named 'calc_mul_A_WIDTH12_B_WIDTH12'. (FE-LINK-13)
+Status:   Elaborating design calc_mul  A_WIDTH=25, B_WIDTH=14 ...  
+Information: Created design named 'calc_mul_A_WIDTH25_B_WIDTH14'. (FE-LINK-13)
+Status:   Elaborating design calc_div  WIDTH=39 ...  
+Information: Created design named 'calc_div_WIDTH39'. (FE-LINK-13)
+Status:  Implementing inferred operators...
+Top design successfully set to 'r:/WORK/function_gen'
+Reference design set to 'r:/WORK/function_gen'
+1
+# read in the Impl design
+read_verilog -i ${RESULTS_DIR}/${DCRM_FINAL_VERILOG_OUTPUT_FILE}
+No target library specified, default is WORK
+Loading verilog file '/SM03/home/bs2023/bs202364830881/env_set/digitalic_project/1_dc/output/function_gen.v'
+Current container set to 'i'
+1
+set_top i:/WORK/${DESIGN_NAME}
+Setting top design to 'i:/WORK/function_gen'
+Status:  Implementing inferred operators...
+Top design successfully set to 'i:/WORK/function_gen'
+Implementation design set to 'i:/WORK/function_gen'
+1
+# match compare points and report unmatched points
+match
+Reference design is 'r:/WORK/function_gen'
+Implementation design is 'i:/WORK/function_gen'
+Status:  Checking designs...
+    Warning: 57344 (104) undriven nets found in reference (implementation) design; see formality.log for list (FM-399)
+Status:  Building verification models...
+    Info:  Constant registers have been identified that were initialized by some objects that were assumed to toggle.
+           For more info use commands: report_potentially_constant_registers  and report_init_toggle_objects
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 2754 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 27 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+ 3617(0) Unmatched reference(implementation) unread points    
+****************************************************************************************
+
+1
+report_unmatched_points > ./reports/unmatch_points.rpt
+report_matched_points > fm_match.rpt
+# Verify and report
+if { ![verify] }  {  
+  save_session -replace ${REPORTS_DIR}/${FMRM_FAILING_SESSION_NAME}
+  report_failing_points > ${REPORTS_DIR}/${FMRM_FAILING_POINTS_REPORT}
+  report_aborted > ${REPORTS_DIR}/${FMRM_ABORTED_POINTS_REPORT}
+  analyze_points -all > ${REPORTS_DIR}/${FMRM_ANALYZE_POINTS_REPORT}
+}
+Reference design is 'r:/WORK/function_gen'
+Implementation design is 'i:/WORK/function_gen'
+    
+*********************************** Matching Results ***********************************    
+ 2754 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 27 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+ 3617(0) Unmatched reference(implementation) unread points    
+****************************************************************************************
+
+Status:  Verifying...
+
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/function_gen
+ Implementation design: i:/WORK/function_gen
+ 2754 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      13    2741       0    2754
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+Not Compared
+  Constant reg                                                      1734       0    1734
+  Unread                       0       0       0       0       0    1554       0    1554
+****************************************************************************************
+fm_shell (verify)> 
