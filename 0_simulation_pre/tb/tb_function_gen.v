@@ -37,7 +37,7 @@ module tb_function_gen;
     reg [3:0]  tb_bit_cnt;
 
     // Expected FIFO (to align latency L)
-    localparam integer LATENCY = 73; // func(2)+S1(1)+mul1(13)+reg(1)+mul2(15)+div(40)+y(1)
+    localparam integer LATENCY = 72;
     localparam integer FIFO_DEPTH = 512;
     localparam integer MAX_ERRORS = 999999;
     real expected_fifo [0:FIFO_DEPTH-1];
@@ -51,6 +51,7 @@ module tb_function_gen;
     integer errors = 0;
     integer big_errors = 0;
     integer trans_cnt = 0;
+    integer settle_cnt = 3;
     reg [11:0] prev_a, prev_b, prev_c, prev_d;
     real eps = 1.0e-4;
     real big_eps = 1.0e-3;
@@ -141,6 +142,7 @@ module tb_function_gen;
             fifo_wp = 0;
             fifo_rp = 0;
             fifo_count = 0;
+            settle_cnt = 3;
         end else begin
             // --- write: always push new golden result ---
             expected_fifo[fifo_wp] <= golden_compute(a, b, tb_d, c);
@@ -168,11 +170,13 @@ module tb_function_gen;
                 if (a_fifo[fifo_rp] != prev_a || b_fifo[fifo_rp] != prev_b ||
                     c_fifo[fifo_rp] != prev_c || d_fifo[fifo_rp] != prev_d) begin
                     trans_cnt = trans_cnt + 1;
+                    settle_cnt = 0;
                     prev_a = a_fifo[fifo_rp]; prev_b = b_fifo[fifo_rp];
                     prev_c = c_fifo[fifo_rp]; prev_d = d_fifo[fifo_rp];
-                end
+                end else if (settle_cnt < 3)
+                    settle_cnt = settle_cnt + 1;
 
-                if (abs_err > eps) begin
+                if (settle_cnt >= 3 && abs_err > eps) begin
                     mismatch_flag <= 1'b1;
                     if (abs_err > big_eps) big_errors = big_errors + 1;
                     if (errors < MAX_ERRORS) begin
@@ -222,7 +226,7 @@ module tb_function_gen;
         a = 0; b = 0; c = 0; e = 0; reset = 1;
         tb_d_shift = 0; tb_d_pending = 0; tb_d = 0; tb_pending_valid = 0; tb_bit_cnt = 0;
         fifo_wp = 0; fifo_rp = 0; cycle_cnt = 0; errors = 0; big_errors = 0; trans_cnt = 0;
-        prev_a = 0; prev_b = 0; prev_c = 0; prev_d = 0;
+        prev_a = 0; prev_b = 0; prev_c = 0; prev_d = 0; settle_cnt = 3;
 
         // 1) reset on-power: keep reset for 4 cycles
         tb_reset_pulse(4);

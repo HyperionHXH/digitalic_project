@@ -30,9 +30,9 @@ module calc_core (
     wire        div_valid_out;
     wire [38:0] div_quotient_abs;
 
-    reg [53:0] sign_pipe;
+    reg [55:0] sign_pipe;
     wire signed [38:0] div_quotient;
-    assign div_quotient = sign_pipe[53] ? -$signed(div_quotient_abs) : $signed(div_quotient_abs);
+    assign div_quotient = sign_pipe[55] ? -$signed(div_quotient_abs) : $signed(div_quotient_abs);
 
     integer i;
 
@@ -63,7 +63,7 @@ module calc_core (
             for (i = 0; i < 14; i = i + 1)
                 ad_sum_delay[i+1] <= ad_sum_delay[i];
 
-            sign_pipe <= {sign_pipe[52:0], cos_s2[13]};
+            sign_pipe <= {sign_pipe[54:0], cos_s2[13]};
 
             if (div_valid_out) begin
                 if ($signed(div_quotient) > 39'sd16777215)
